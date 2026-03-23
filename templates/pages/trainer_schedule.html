@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--hero-split">
+    <article class="card schedule-board">
+        <div class="section-head"><h3>Неделя тренера · Марина Белова</h3><span class="badge badge--info">12 slots</span></div>
+        <div class="week-grid week-grid--dense">
+            <div class="week-grid__time">07:00</div><div class="week-grid__slot cyan">HIIT Pulse</div><div class="week-grid__slot">Open slot</div><div class="week-grid__slot lime">Strength</div><div class="week-grid__slot">Recovery</div><div class="week-grid__slot pink">Bootcamp</div>
+            <div class="week-grid__time">12:00</div><div class="week-grid__slot">Consultation</div><div class="week-grid__slot cyan">TRX Lab</div><div class="week-grid__slot">Mobility</div><div class="week-grid__slot pink">PT Duo</div><div class="week-grid__slot">Open gym</div>
+            <div class="week-grid__time">18:30</div><div class="week-grid__slot lime">Functional</div><div class="week-grid__slot">PT 1:1</div><div class="week-grid__slot cyan">HIIT Pulse</div><div class="week-grid__slot">Stretch</div><div class="week-grid__slot pink">Fight fit</div>
+        </div>
+    </article>
+    <article class="card timeline-card">
+        <div class="section-head"><h3>Фокус дня</h3><button class="btn btn--secondary" type="button">План дня</button></div>
+        <div class="timeline">
+            <div class="timeline__item"><strong>Подготовить 18:30 HIIT</strong><p>Проверить оборудование, отметить 2 новичков в группе.</p></div>
+            <div class="timeline__item"><strong>Review feedback</strong><p>У 3 клиентов высокий интерес к PT-бандлам.</p></div>
+            <div class="timeline__item"><strong>Отправить attendance summary</strong><p>Сдать отметки до конца смены.</p></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

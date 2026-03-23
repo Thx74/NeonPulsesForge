@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--3cols">
+    <article class="card kpi-card"><span>Check-ins today</span><strong>118</strong><small>14 ещё ожидаются</small></article>
+    <article class="card kpi-card"><span>No show</span><strong>6</strong><small>4.8%</small></article>
+    <article class="card kpi-card"><span>Списаний пакета</span><strong>102</strong><small>Автоматизировано</small></article>
+</section>
+<section class="grid grid--2cols">
+    <article class="card table-card">
+        <div class="section-head"><h3>Лента посещений</h3><button class="btn btn--secondary" type="button">Фильтр смены</button></div>
+        <table>
+            <thead><tr><th>Клиент</th><th>Слот</th><th>Check-in</th><th>Статус</th></tr></thead>
+            <tbody>
+                <tr><td>Алина Ковалева</td><td>HIIT Pulse</td><td>18:24</td><td><span class="badge badge--success">completed</span></td></tr>
+                <tr><td>Мария Нейман</td><td>Trial Yoga</td><td>18:58</td><td><span class="badge badge--info">planned</span></td></tr>
+                <tr><td>Игорь Кочетов</td><td>Boxing Pro</td><td>—</td><td><span class="badge badge--danger">no_show</span></td></tr>
+            </tbody>
+        </table>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Отметить визит</h3><span class="badge badge--warn">attendances</span></div>
+        <form class="form-grid">
+            <label><span>Клиент</span><input placeholder="Алина Ковалева"></label>
+            <label><span>Booking</span><input placeholder="#BK-2044"></label>
+            <label><span>Membership</span><input placeholder="Unlimited Prime"></label>
+            <label><span>Статус</span><select><option>completed</option><option>no_show</option><option>late</option></select></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea>Late check-in accepted by reception.</textarea></label>
+        </form>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--2cols">
+    <article class="card table-card">
+        <div class="section-head"><h3>Пользователи и роли</h3><button class="btn btn--secondary" type="button">Импорт</button></div>
+        <table>
+            <thead><tr><th>User</th><th>Role</th><th>Unit</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Марина Белова</td><td>trainer</td><td>Downtown</td><td><span class="badge badge--success">active</span></td></tr>
+                <tr><td>Елена Соколова</td><td>staff</td><td>Reception</td><td><span class="badge badge--success">active</span></td></tr>
+                <tr><td>Антон Власов</td><td>manager</td><td>HQ</td><td><span class="badge badge--warn">pending</span></td></tr>
+                <tr><td>System Bot</td><td>admin</td><td>Core</td><td><span class="badge badge--neutral">service</span></td></tr>
+            </tbody>
+        </table>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Создать пользователя</h3><button class="btn btn--primary" type="button">Пригласить</button></div>
+        <form class="form-grid">
+            <label><span>Имя</span><input placeholder="Новый сотрудник"></label>
+            <label><span>Email</span><input placeholder="name@pulseforge.club"></label>
+            <label><span>Роль</span><select><option>staff</option><option>trainer</option><option>manager</option><option>admin</option></select></label>
+            <label><span>Подразделение</span><input placeholder="Downtown"></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea>Демо-форма для будущего user provisioning.</textarea></label>
+        </form>
+    </article>
+</section>
+{% endblock %}

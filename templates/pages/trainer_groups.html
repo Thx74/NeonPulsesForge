@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card table-card">
+    <div class="section-head"><h3>Группы по слотам</h3><div class="tabs"><button class="tab is-active">Сегодня</button><button class="tab">Завтра</button></div></div>
+    <table>
+        <thead><tr><th>Слот</th><th>Клиент</th><th>Тариф</th><th>Статус</th></tr></thead>
+        <tbody>
+            <tr><td>18:30 HIIT Pulse</td><td>Алина Ковалева</td><td>Unlimited Prime</td><td><span class="badge badge--success">confirmed</span></td></tr>
+            <tr><td>18:30 HIIT Pulse</td><td>Мария Нейман</td><td>Trial</td><td><span class="badge badge--info">new</span></td></tr>
+            <tr><td>20:00 Functional</td><td>Игорь Кочетов</td><td>Smart Pass 16</td><td><span class="badge badge--warn">watchlist</span></td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}
