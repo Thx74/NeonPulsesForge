@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--hero-split">
+    <article class="card schedule-board">
+        <div class="section-head"><h3>Управление недельным расписанием</h3><button class="btn btn--primary" type="button">Создать слот</button></div>
+        <div class="week-grid week-grid--dense">
+            <div class="week-grid__time">07:00</div><div class="week-grid__slot cyan">HIIT / Марина</div><div class="week-grid__slot">Yoga / Сабина</div><div class="week-grid__slot pink">Boxing / Илья</div><div class="week-grid__slot lime">Cycle / Артём</div><div class="week-grid__slot">Rest Day</div>
+            <div class="week-grid__time">13:00</div><div class="week-grid__slot">Pilates</div><div class="week-grid__slot pink">TRX</div><div class="week-grid__slot">Functional</div><div class="week-grid__slot cyan">Dance</div><div class="week-grid__slot lime">Mobility</div>
+            <div class="week-grid__time">20:00</div><div class="week-grid__slot lime">Open gym</div><div class="week-grid__slot">Stretch</div><div class="week-grid__slot cyan">Bootcamp</div><div class="week-grid__slot">Core</div><div class="week-grid__slot pink">Fight fit</div>
+        </div>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Создать слот</h3><span class="badge badge--info">schedule_slots</span></div>
+        <form class="form-grid">
+            <label><span>Workout type</span><input placeholder="HIIT Pulse"></label>
+            <label><span>Тренер</span><input placeholder="Марина Б."></label>
+            <label><span>Зал</span><select><option>Blue room</option><option>Arena</option></select></label>
+            <label><span>Филиал</span><select><option>Downtown</option><option>Riverside</option></select></label>
+            <label><span>Дата и время</span><input type="datetime-local" value="2026-03-24T18:30"></label>
+            <label><span>Лимит</span><input value="16"></label>
+        </form>
+    </article>
+</section>
+{% endblock %}

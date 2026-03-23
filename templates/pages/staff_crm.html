@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--2cols">
+    <article class="card table-card">
+        <div class="section-head"><h3>CRM-очередь</h3><button class="btn btn--primary" type="button">Новое событие</button></div>
+        <table>
+            <thead><tr><th>Клиент</th><th>Тип</th><th>Канал</th><th>Статус</th></tr></thead>
+            <tbody>
+                <tr><td>Игорь Кочетов</td><td>Retention</td><td>Call</td><td><span class="badge badge--warn">planned</span></td></tr>
+                <tr><td>Мария Нейман</td><td>Trial follow-up</td><td>Telegram</td><td><span class="badge badge--info">queued</span></td></tr>
+                <tr><td>Алина Ковалева</td><td>Upsell PT</td><td>Email</td><td><span class="badge badge--success">sent</span></td></tr>
+            </tbody>
+        </table>
+    </article>
+    <article class="card timeline-card">
+        <div class="section-head"><h3>Сценарии смены</h3><span class="badge badge--neutral">crm_events</span></div>
+        <div class="timeline">
+            <div class="timeline__item"><strong>09:00</strong><p>Отправить welcome-пакет новым trial-клиентам.</p></div>
+            <div class="timeline__item"><strong>14:00</strong><p>Сделать follow-up по 7 клиентам с истекающими пакетами.</p></div>
+            <div class="timeline__item"><strong>20:30</strong><p>Собрать no-show и отправить короткий push с релевантным предложением.</p></div>
+        </div>
+    </article>
+</section>
+{% endblock %}

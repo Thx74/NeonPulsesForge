@@ -1,0 +1,49 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+        <div class="brand-mark">PF</div>
+        <div>
+            <p class="brand-kicker">PulseForge Club</p>
+            <h1>Neon + Clean Ops</h1>
+        </div>
+    </div>
+
+    <label class="role-switcher">
+        <span>Роль</span>
+        <select id="roleSwitcher">
+            <option value="client">Клиент</option>
+            <option value="staff">Ресепшн / персонал</option>
+            <option value="trainer">Тренер</option>
+            <option value="manager">Управляющий</option>
+            <option value="admin">Сисадмин</option>
+        </select>
+    </label>
+
+    <nav class="sidebar__nav">
+        <div class="nav-group">
+            <p class="nav-group__title">Общее</p>
+            {% for item in global_menu %}
+                <a class="nav-link" data-nav-link href="{{ item.url }}">
+                    <span>{{ item.icon }}</span>{{ item.label }}
+                </a>
+            {% endfor %}
+        </div>
+
+        {% for role, items in role_menus.items %}
+            <div class="nav-group role-menu" data-role-menu="{{ role }}">
+                <p class="nav-group__title">{{ role|title }}</p>
+                {% for item in items %}
+                    <a class="nav-link" data-nav-link href="{{ item.url }}">
+                        <span>{{ item.icon }}</span>{{ item.label }}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </nav>
+
+    <div class="sidebar__footer card glass">
+        <p class="mini-label">Club pulse</p>
+        <strong>84% загрузки</strong>
+        <p>Prime time почти заполнен. Продвигайте утренние слоты и свободные тренировки.</p>
+        <button class="btn btn--secondary" type="button" data-toast="Фронтенд-уведомление готово">Показать уведомление</button>
+    </div>
+</aside>

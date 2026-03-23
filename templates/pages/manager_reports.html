@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--2cols">
+    <article class="card">
+        <div class="section-head"><h3>Фильтры отчёта</h3><button class="btn btn--primary" type="button">Применить</button></div>
+        <form class="form-grid">
+            <label><span>Филиал</span><select><option>Все филиалы</option><option>Downtown</option></select></label>
+            <label><span>Период</span><input type="month" value="2026-03"></label>
+            <label><span>Срез</span><select><option>Выручка</option><option>Посещаемость</option><option>Продления</option></select></label>
+            <label><span>Группировка</span><select><option>По дням</option><option>По неделям</option></select></label>
+        </form>
+    </article>
+    <article class="card kpi-card"><span>Экспорт</span><strong>XLSX / CSV</strong><small>Макет для будущей серверной генерации</small></article>
+</section>
+<section class="card table-card">
+    <div class="section-head"><h3>Таблица отчётов</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Фильтр строк"></div></div>
+    <table>
+        <thead><tr><th>Дата</th><th>Платежи</th><th>Абонементы</th><th>Посещения</th><th>Bookings</th></tr></thead>
+        <tbody>
+            <tr><td>17.03</td><td>₽ 112 400</td><td>22</td><td>94</td><td>118</td></tr>
+            <tr><td>18.03</td><td>₽ 128 900</td><td>24</td><td>101</td><td>129</td></tr>
+            <tr><td>19.03</td><td>₽ 141 600</td><td>27</td><td>109</td><td>138</td></tr>
+            <tr><td>20.03</td><td>₽ 136 500</td><td>26</td><td>115</td><td>144</td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

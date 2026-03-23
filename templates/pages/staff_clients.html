@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--4cols">
+    <article class="card kpi-card"><span>Активных клиентов</span><strong>1 284</strong><small>+18 за неделю</small></article>
+    <article class="card kpi-card"><span>Новых лидов</span><strong>42</strong><small>Сегодня</small></article>
+    <article class="card kpi-card"><span>Просроченные ответы</span><strong>7</strong><small>CRM queue</small></article>
+    <article class="card kpi-card"><span>NPS pulse</span><strong>72</strong><small>Stable</small></article>
+</section>
+<section class="grid grid--2cols">
+    <article class="card table-card">
+        <div class="section-head"><h3>Клиентская база</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Имя, телефон, статус"></div></div>
+        <table>
+            <thead><tr><th>Full name ⇅</th><th>Phone</th><th>Membership</th><th>CRM</th></tr></thead>
+            <tbody>
+                <tr><td>Алина Ковалева</td><td>+7 999 123-45-67</td><td><span class="badge badge--success">active</span></td><td>Upsell in 5 days</td></tr>
+                <tr><td>Роман Дубровин</td><td>+7 917 244-00-22</td><td><span class="badge badge--warn">freeze</span></td><td>Follow-up call</td></tr>
+                <tr><td>Мария Нейман</td><td>+7 903 554-19-81</td><td><span class="badge badge--neutral">prospect</span></td><td>Trial class booked</td></tr>
+                <tr><td>Игорь Кочетов</td><td>+7 926 118-44-02</td><td><span class="badge badge--danger">expired</span></td><td>Retention campaign</td></tr>
+            </tbody>
+        </table>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Создать CRM-событие</h3><button class="btn btn--secondary" type="button">Шаблоны</button></div>
+        <form class="form-grid">
+            <label><span>Клиент</span><input placeholder="Алина Ковалева"></label>
+            <label><span>Канал</span><select><option>Call</option><option>Telegram</option><option>Email</option></select></label>
+            <label><span>Тип события</span><select><option>Follow-up</option><option>Upsell</option><option>Reminder</option></select></label>
+            <label><span>Дата</span><input type="datetime-local" value="2026-03-23T12:00"></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea>Напомнить о продлении премиального пакета и предложить PT-бандл.</textarea></label>
+        </form>
+    </article>
+</section>
+{% endblock %}

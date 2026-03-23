@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--3cols">
+    <article class="card membership-highlight">
+        <p class="mini-label">Current plan</p>
+        <h1>Unlimited Prime</h1>
+        <p>Доступ ко всем клубным занятиям + 2 персональные тренировки в месяц.</p>
+        <div class="hero__chips"><span class="badge badge--success">active</span><span class="badge badge--info">Автопродление off</span></div>
+    </article>
+    <article class="card kpi-card"><span>Дата окончания</span><strong>12 апреля</strong><small>Осталось 20 дней</small></article>
+    <article class="card kpi-card"><span>Баланс доп. услуг</span><strong>2 PT</strong><small>1 massage credit</small></article>
+</section>
+<section class="grid grid--2cols">
+    <article class="card table-card">
+        <div class="section-head"><h3>История абонементов</h3><button class="btn btn--primary" type="button">Продлить</button></div>
+        <table>
+            <thead><tr><th>План</th><th>Период</th><th>Статус</th><th>Сумма</th></tr></thead>
+            <tbody>
+                <tr><td>Unlimited Prime</td><td>13.03 — 12.04</td><td><span class="badge badge--success">active</span></td><td>₽ 16 900</td></tr>
+                <tr><td>Smart Pass 16</td><td>01.02 — 12.03</td><td><span class="badge badge--neutral">completed</span></td><td>₽ 12 500</td></tr>
+                <tr><td>Intro Pack</td><td>05.01 — 31.01</td><td><span class="badge badge--warn">expired</span></td><td>₽ 5 900</td></tr>
+            </tbody>
+        </table>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Оплата и продление</h3><span class="badge badge--info">payments</span></div>
+        <form class="form-grid">
+            <label><span>Новый план</span><select><option>Unlimited Prime</option><option>Recovery Plus</option></select></label>
+            <label><span>Дата старта</span><input type="date" value="2026-04-13"></label>
+            <label><span>Промокод</span><input placeholder="SPRINGPULSE"></label>
+            <label><span>Способ оплаты</span><select><option>Карта</option><option>СБП</option></select></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea>Демонстрационная форма без отправки.</textarea></label>
+        </form>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--2cols">
+    <article class="card">
+        <div class="section-head"><h3>Фильтры аудита</h3><button class="btn btn--primary" type="button">Применить</button></div>
+        <form class="form-grid">
+            <label><span>User</span><input placeholder="manager@pulseforge.club"></label>
+            <label><span>Entity</span><select><option>payments</option><option>memberships</option><option>users</option></select></label>
+            <label><span>Action</span><select><option>create</option><option>update</option><option>delete</option></select></label>
+            <label><span>Дата</span><input type="date" value="2026-03-23"></label>
+        </form>
+    </article>
+    <article class="card kpi-card"><span>Событий за 24 часа</span><strong>318</strong><small>2 критических предупреждения</small></article>
+</section>
+<section class="card table-card">
+    <div class="section-head"><h3>Лента audit_log</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Поиск по сущности"></div></div>
+    <table>
+        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Result</th></tr></thead>
+        <tbody>
+            <tr><td>23.03 09:14</td><td>manager@pulseforge.club</td><td>update</td><td>memberships</td><td><span class="badge badge--success">success</span></td></tr>
+            <tr><td>23.03 10:08</td><td>system-bot</td><td>sync</td><td>payments</td><td><span class="badge badge--info">processed</span></td></tr>
+            <tr><td>23.03 10:26</td><td>admin@pulseforge.club</td><td>create</td><td>users</td><td><span class="badge badge--success">success</span></td></tr>
+            <tr><td>23.03 11:02</td><td>trainer@pulseforge.club</td><td>update</td><td>attendances</td><td><span class="badge badge--warn">review</span></td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

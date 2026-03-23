@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--4cols">
+    <article class="card kpi-card"><span>Активных записей</span><strong>3</strong><small>До конца недели</small></article>
+    <article class="card kpi-card"><span>Waitlist</span><strong>1</strong><small>Boxing Pro</small></article>
+    <article class="card kpi-card"><span>Отмен за месяц</span><strong>1</strong><small>Ниже среднего</small></article>
+    <article class="card kpi-card"><span>Любимое время</span><strong>18:00–20:00</strong><small>Peak load</small></article>
+</section>
+<section class="card table-card">
+    <div class="section-head"><h3>Мои бронирования</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Поиск по статусу или тренеру"></div></div>
+    <table>
+        <thead><tr><th>Booked at ⇅</th><th>Класс</th><th>Тренер</th><th>Дата</th><th>Статус</th></tr></thead>
+        <tbody>
+            <tr><td>22.03 09:12</td><td>HIIT Pulse</td><td>Марина Б.</td><td>24.03 18:30</td><td><span class="badge badge--success">booked</span></td></tr>
+            <tr><td>22.03 09:18</td><td>Boxing Pro</td><td>Илья С.</td><td>25.03 19:00</td><td><span class="badge badge--warn">waitlist</span></td></tr>
+            <tr><td>20.03 21:02</td><td>Yoga Restore</td><td>Сабина К.</td><td>26.03 08:00</td><td><span class="badge badge--info">planned</span></td></tr>
+            <tr><td>17.03 14:48</td><td>TRX Core</td><td>Денис В.</td><td>18.03 20:00</td><td><span class="badge badge--danger">canceled</span></td></tr>
+        </tbody>
+    </table>
+</section>
+{% endblock %}

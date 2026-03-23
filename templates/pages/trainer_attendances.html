@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--2cols">
+    <article class="card">
+        <div class="section-head"><h3>Отметить посещения</h3><button class="btn btn--primary" type="button">Сохранить draft</button></div>
+        <form class="form-grid">
+            <label><span>Слот</span><input value="24.03 · 18:30 · HIIT Pulse"></label>
+            <label><span>Тренер</span><input value="Марина Белова"></label>
+            <label><span>Клиент</span><input placeholder="Мария Нейман"></label>
+            <label><span>Статус</span><select><option>completed</option><option>late</option><option>no_show</option></select></label>
+            <label class="form-grid__wide"><span>Coach note</span><textarea>Новичок, хорошая выносливость, предложить recovery class.</textarea></label>
+        </form>
+    </article>
+    <article class="card table-card">
+        <div class="section-head"><h3>Журнал отметок</h3><span class="badge badge--success">attendances</span></div>
+        <table>
+            <thead><tr><th>Клиент</th><th>Слот</th><th>Отметка</th><th>Статус</th></tr></thead>
+            <tbody>
+                <tr><td>Алина Ковалева</td><td>HIIT Pulse</td><td>18:32</td><td><span class="badge badge--success">completed</span></td></tr>
+                <tr><td>Мария Нейман</td><td>HIIT Pulse</td><td>18:35</td><td><span class="badge badge--info">late</span></td></tr>
+                <tr><td>Игорь Кочетов</td><td>Functional</td><td>—</td><td><span class="badge badge--danger">no_show</span></td></tr>
+            </tbody>
+        </table>
+    </article>
+</section>
+{% endblock %}

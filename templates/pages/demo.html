@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-header card">
+    <div>
+        <h1>Выбор сценария</h1>
+        <p>Переключайтесь между ролями через карточки ниже или через селектор в боковой панели.</p>
+    </div>
+</section>
+<section class="grid grid--role-cards">
+    <a class="card role-card" href="/client/profile"><span class="badge badge--info">Клиент</span><h3>Личный кабинет</h3><p>Профиль, абонементы, платежи, записи и история посещений.</p></a>
+    <a class="card role-card" href="/staff/clients"><span class="badge badge--success">Ресепшн</span><h3>Операционная смена</h3><p>Продажи, CRM-коммуникации, расписание и быстрые действия по клиентам.</p></a>
+    <a class="card role-card" href="/trainer/schedule"><span class="badge badge--warn">Тренер</span><h3>Тренерский контур</h3><p>Неделя, списки групп и отметки посещений по занятиям.</p></a>
+    <a class="card role-card" href="/manager/kpis"><span class="badge badge--neutral">Управляющий</span><h3>Сводка и отчёты</h3><p>KPI, графики, фильтры отчётности и точка контроля по филиалу.</p></a>
+    <a class="card role-card" href="/admin/users"><span class="badge badge--danger">Sys Admin</span><h3>Роли и аудит</h3><p>Управление доступом, журнал действий и системные настройки команды.</p></a>
+</section>
+{% endblock %}
