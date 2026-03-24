@@ -1,0 +1,79 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.9.2
+2 info using node@v22.14.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Ary\PycharmProjects\NeonPulseCRM\.npmrc
+5 silly config load:file:C:\Users\Ary\.npmrc
+6 silly config load:file:C:\Users\Ary\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install html2canvas@^1.4.1
+8 verbose argv "install" "html2canvas@^1.4.1" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Ary\PycharmProjects\NeonPulseCRM\.npm-cache\_logs\2026-03-24T12_09_32_502Z-
+10 verbose logfile C:\Users\Ary\PycharmProjects\NeonPulseCRM\.npm-cache\_logs\2026-03-24T12_09_32_502Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+13 silly idealTree buildDeps
+14 silly fetch manifest html2canvas@^1.4.1
+15 silly packumentCache full:https://registry.npmjs.org/html2canvas cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/html2canvas 479ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/html2canvas set size:undefined disposed:false
+18 silly placeDep ROOT html2canvas@1.4.1 OK for: 865e4f5af9e5077@1.0.0 want: ^1.4.1
+19 silly fetch manifest css-line-break@^2.1.0
+20 silly packumentCache full:https://registry.npmjs.org/css-line-break cache-miss
+21 silly fetch manifest text-segmentation@^1.0.3
+22 silly packumentCache full:https://registry.npmjs.org/text-segmentation cache-miss
+23 http fetch GET 200 https://registry.npmjs.org/css-line-break 98ms (cache miss)
+24 silly packumentCache full:https://registry.npmjs.org/css-line-break set size:undefined disposed:false
+25 http fetch GET 200 https://registry.npmjs.org/text-segmentation 434ms (cache miss)
+26 silly packumentCache full:https://registry.npmjs.org/text-segmentation set size:undefined disposed:false
+27 silly placeDep ROOT css-line-break@2.1.0 OK for: html2canvas@1.4.1 want: ^2.1.0
+28 silly placeDep ROOT text-segmentation@1.0.3 OK for: html2canvas@1.4.1 want: ^1.0.3
+29 silly fetch manifest utrie@^1.0.2
+30 silly packumentCache full:https://registry.npmjs.org/utrie cache-miss
+31 silly fetch manifest utrie@^1.0.2
+32 silly packumentCache full:https://registry.npmjs.org/utrie cache-miss
+33 http fetch GET 200 https://registry.npmjs.org/utrie 75ms (cache miss)
+34 silly packumentCache full:https://registry.npmjs.org/utrie set size:undefined disposed:false
+35 http fetch GET 200 https://registry.npmjs.org/utrie 77ms (cache miss)
+36 silly packumentCache full:https://registry.npmjs.org/utrie set size:undefined disposed:false
+37 silly placeDep ROOT utrie@1.0.2 OK for: css-line-break@2.1.0 want: ^1.0.2
+38 silly fetch manifest base64-arraybuffer@^1.0.2
+39 silly packumentCache full:https://registry.npmjs.org/base64-arraybuffer cache-miss
+40 http fetch GET 200 https://registry.npmjs.org/base64-arraybuffer 72ms (cache miss)
+41 silly packumentCache full:https://registry.npmjs.org/base64-arraybuffer set size:undefined disposed:false
+42 silly placeDep ROOT base64-arraybuffer@1.0.2 OK for: utrie@1.0.2 want: ^1.0.2
+43 silly reify moves {}
+44 silly audit bulk request {
+44 silly audit   html2canvas: [ '1.4.1' ],
+44 silly audit   'css-line-break': [ '2.1.0' ],
+44 silly audit   'text-segmentation': [ '1.0.3' ],
+44 silly audit   utrie: [ '1.0.2' ],
+44 silly audit   'base64-arraybuffer': [ '1.0.2' ]
+44 silly audit }
+45 http cache base64-arraybuffer@https://registry.npmjs.org/base64-arraybuffer/-/base64-arraybuffer-1.0.2.tgz 0ms (cache hit)
+46 http cache utrie@https://registry.npmjs.org/utrie/-/utrie-1.0.2.tgz 0ms (cache hit)
+47 http cache css-line-break@https://registry.npmjs.org/css-line-break/-/css-line-break-2.1.0.tgz 0ms (cache hit)
+48 http cache text-segmentation@https://registry.npmjs.org/text-segmentation/-/text-segmentation-1.0.3.tgz 0ms (cache hit)
+49 silly tarball no local data for base64-arraybuffer@https://registry.npmjs.org/base64-arraybuffer/-/base64-arraybuffer-1.0.2.tgz. Extracting by manifest.
+50 silly tarball no local data for utrie@https://registry.npmjs.org/utrie/-/utrie-1.0.2.tgz. Extracting by manifest.
+51 silly tarball no local data for css-line-break@https://registry.npmjs.org/css-line-break/-/css-line-break-2.1.0.tgz. Extracting by manifest.
+52 http cache html2canvas@https://registry.npmjs.org/html2canvas/-/html2canvas-1.4.1.tgz 0ms (cache hit)
+53 silly tarball no local data for text-segmentation@https://registry.npmjs.org/text-segmentation/-/text-segmentation-1.0.3.tgz. Extracting by manifest.
+54 silly tarball no local data for html2canvas@https://registry.npmjs.org/html2canvas/-/html2canvas-1.4.1.tgz. Extracting by manifest.
+55 http fetch GET 200 https://registry.npmjs.org/base64-arraybuffer/-/base64-arraybuffer-1.0.2.tgz 87ms (cache miss)
+56 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 310ms
+57 silly audit report {}
+58 http fetch GET 200 https://registry.npmjs.org/text-segmentation/-/text-segmentation-1.0.3.tgz 809ms (cache miss)
+59 http fetch GET 200 https://registry.npmjs.org/css-line-break/-/css-line-break-2.1.0.tgz 924ms (cache miss)
+60 http fetch GET 200 https://registry.npmjs.org/utrie/-/utrie-1.0.2.tgz 957ms (cache miss)
+61 http fetch GET 200 https://registry.npmjs.org/html2canvas/-/html2canvas-1.4.1.tgz 1533ms (cache miss)
+62 silly ADD node_modules/base64-arraybuffer
+63 silly ADD node_modules/utrie
+64 silly ADD node_modules/text-segmentation
+65 silly ADD node_modules/css-line-break
+66 silly ADD node_modules/html2canvas
+67 verbose cwd C:\Users\Ary\PycharmProjects\NeonPulseCRM
+68 verbose os Windows_NT 10.0.22621
+69 verbose node v22.14.0
+70 verbose npm  v10.9.2
+71 verbose exit 0
+72 info ok

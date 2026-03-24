@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--4cols">
-    <article class="card kpi-card"><span>Активных клиентов</span><strong>1 284</strong><small>+18 за неделю</small></article>
-    <article class="card kpi-card"><span>Новых лидов</span><strong>42</strong><small>Сегодня</small></article>
-    <article class="card kpi-card"><span>Просроченные ответы</span><strong>7</strong><small>CRM queue</small></article>
-    <article class="card kpi-card"><span>NPS pulse</span><strong>72</strong><small>Stable</small></article>
+    <article class="card kpi-card"><span>Клиентов в списке</span><strong>{{ clients|length }}</strong><small>Фильтр: {% if selected_branch %}{{ selected_branch.name }}{% else %}все филиалы{% endif %}</small></article>
+    <article class="card kpi-card"><span>Активных</span><strong>{{ clients|length }}</strong><small>Демо (без сегментации)</small></article>
+    <article class="card kpi-card"><span>Филиалов</span><strong>{{ branches|length }}</strong><small>Branch</small></article>
+    <article class="card kpi-card"><span>CRM</span><strong>—</strong><small>Без действий</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card table-card">
@@ -12,10 +12,18 @@
         <table>
             <thead><tr><th>Full name ⇅</th><th>Phone</th><th>Membership</th><th>CRM</th></tr></thead>
             <tbody>
-                <tr><td>Алина Ковалева</td><td>+7 999 123-45-67</td><td><span class="badge badge--success">active</span></td><td>Upsell in 5 days</td></tr>
-                <tr><td>Роман Дубровин</td><td>+7 917 244-00-22</td><td><span class="badge badge--warn">freeze</span></td><td>Follow-up call</td></tr>
-                <tr><td>Мария Нейман</td><td>+7 903 554-19-81</td><td><span class="badge badge--neutral">prospect</span></td><td>Trial class booked</td></tr>
-                <tr><td>Игорь Кочетов</td><td>+7 926 118-44-02</td><td><span class="badge badge--danger">expired</span></td><td>Retention campaign</td></tr>
+                {% if clients %}
+                    {% for client in clients %}
+                        <tr>
+                            <td>{{ client.full_name }}</td>
+                            <td>{{ client.phone }}</td>
+                            <td><span class="badge badge--neutral">{{ client.status }}</span></td>
+                            <td>{% if client.notes %}{{ client.notes }}{% else %}—{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>

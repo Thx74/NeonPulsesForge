@@ -4,9 +4,20 @@
     <article class="card timeline-card">
         <div class="section-head"><h3>Последние посещения</h3><span class="badge badge--success">attendances</span></div>
         <div class="timeline">
-            <div class="timeline__item"><strong>21 мар · 18:30</strong><p>HIIT Pulse · посещение списано из Unlimited Prime.</p></div>
-            <div class="timeline__item"><strong>19 мар · 07:00</strong><p>Mobility Lab · отмечено тренером, пост-комментарий: excellent form.</p></div>
-            <div class="timeline__item"><strong>16 мар · 11:00</strong><p>Boxing Basics · late check-in, но участие подтверждено.</p></div>
+            {% if attendances %}
+                {% for attendance in attendances|slice:":3" %}
+                    <div class="timeline__item">
+                        <strong>{{ attendance.visited_at|date:"d.m · H:i" }}</strong>
+                        <p>
+                            {% if attendance.slot %}{{ attendance.slot.title }}{% else %}—{% endif %}
+                            {% if attendance.membership and attendance.membership.plan %} · {{ attendance.membership.plan.name }}{% endif %}
+                            · {{ attendance.status }}
+                        </p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="timeline__item"><strong>Нет данных</strong><p>Посещения пока отсутствуют.</p></div>
+            {% endif %}
         </div>
     </article>
     <article class="card table-card">
@@ -14,9 +25,18 @@
         <table>
             <thead><tr><th>Дата</th><th>Класс</th><th>Membership</th><th>Статус</th></tr></thead>
             <tbody>
-                <tr><td>21.03</td><td>HIIT Pulse</td><td>Unlimited Prime</td><td><span class="badge badge--neutral">counted</span></td></tr>
-                <tr><td>19.03</td><td>Mobility Lab</td><td>Unlimited Prime</td><td><span class="badge badge--neutral">counted</span></td></tr>
-                <tr><td>16.03</td><td>Boxing Basics</td><td>Unlimited Prime</td><td><span class="badge badge--neutral">counted</span></td></tr>
+                {% if attendances %}
+                    {% for attendance in attendances %}
+                        <tr>
+                            <td>{{ attendance.visited_at|date:"d.m" }}</td>
+                            <td>{% if attendance.slot %}{{ attendance.slot.title }}{% else %}—{% endif %}</td>
+                            <td>{% if attendance.membership and attendance.membership.plan %}{{ attendance.membership.plan.name }}{% else %}—{% endif %}</td>
+                            <td><span class="badge badge--neutral">{{ attendance.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>

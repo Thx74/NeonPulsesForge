@@ -3,12 +3,15 @@
 <section class="grid grid--3cols">
     <article class="card membership-highlight">
         <p class="mini-label">Current plan</p>
-        <h1>Unlimited Prime</h1>
-        <p>Доступ ко всем клубным занятиям + 2 персональные тренировки в месяц.</p>
-        <div class="hero__chips"><span class="badge badge--success">active</span><span class="badge badge--info">Автопродление off</span></div>
+        <h1>{% if current_membership and current_membership.plan %}{{ current_membership.plan.name }}{% else %}—{% endif %}</h1>
+        <p>{% if current_membership and current_membership.plan %}{{ current_membership.plan.description }}{% else %}Нет активного плана.{% endif %}</p>
+        <div class="hero__chips">
+            <span class="badge badge--success">{% if current_membership %}{{ current_membership.status }}{% else %}—{% endif %}</span>
+            <span class="badge badge--info">Автопродление {% if current_membership and current_membership.auto_renew %}on{% else %}off{% endif %}</span>
+        </div>
     </article>
-    <article class="card kpi-card"><span>Дата окончания</span><strong>12 апреля</strong><small>Осталось 20 дней</small></article>
-    <article class="card kpi-card"><span>Баланс доп. услуг</span><strong>2 PT</strong><small>1 massage credit</small></article>
+    <article class="card kpi-card"><span>Дата окончания</span><strong>{% if current_membership %}{{ current_membership.ends_on|date:"d.m.Y" }}{% else %}—{% endif %}</strong><small>{% if current_membership %}{{ current_membership.starts_on|date:"d.m.Y" }} — {{ current_membership.ends_on|date:"d.m.Y" }}{% else %}Нет данных{% endif %}</small></article>
+    <article class="card kpi-card"><span>Баланс визитов</span><strong>{% if current_membership %}{{ current_membership.visits_used }} / {{ current_membership.visits_total|default:"∞" }}{% else %}—{% endif %}</strong><small>{% if current_membership and current_membership.visits_total == 0 %}Unlimited{% else %}По абонементу{% endif %}</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card table-card">
@@ -16,17 +19,34 @@
         <table>
             <thead><tr><th>План</th><th>Период</th><th>Статус</th><th>Сумма</th></tr></thead>
             <tbody>
-                <tr><td>Unlimited Prime</td><td>13.03 — 12.04</td><td><span class="badge badge--success">active</span></td><td>₽ 16 900</td></tr>
-                <tr><td>Smart Pass 16</td><td>01.02 — 12.03</td><td><span class="badge badge--neutral">completed</span></td><td>₽ 12 500</td></tr>
-                <tr><td>Intro Pack</td><td>05.01 — 31.01</td><td><span class="badge badge--warn">expired</span></td><td>₽ 5 900</td></tr>
+                {% if memberships %}
+                    {% for membership in memberships %}
+                        <tr>
+                            <td>{{ membership.plan.name }}</td>
+                            <td>{{ membership.starts_on|date:"d.m" }} — {{ membership.ends_on|date:"d.m" }}</td>
+                            <td><span class="badge badge--neutral">{{ membership.status }}</span></td>
+                            <td>₽ {{ membership.price }}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>
     <article class="card">
         <div class="section-head"><h3>Оплата и продление</h3><span class="badge badge--info">payments</span></div>
         <form class="form-grid">
-            <label><span>Новый план</span><select><option>Unlimited Prime</option><option>Recovery Plus</option></select></label>
-            <label><span>Дата старта</span><input type="date" value="2026-04-13"></label>
+            <label><span>Новый план</span>
+                <select>
+                    {% for plan in plans %}
+                        <option value="{{ plan.id }}">{{ plan.name }}</option>
+                    {% empty %}
+                        <option>Нет данных</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Дата старта</span><input type="date" value="{{ today|default:'' }}"></label>
             <label><span>Промокод</span><input placeholder="SPRINGPULSE"></label>
             <label><span>Способ оплаты</span><select><option>Карта</option><option>СБП</option></select></label>
             <label class="form-grid__wide"><span>Комментарий</span><textarea>Демонстрационная форма без отправки.</textarea></label>

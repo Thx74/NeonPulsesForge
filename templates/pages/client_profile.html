@@ -5,42 +5,54 @@
         <div class="profile-card__head">
             <div class="avatar-ring">AK</div>
             <div>
-                <h1>Алина Ковалева</h1>
-                <p>Участник клуба с марта 2024 · branch Downtown</p>
+                <h1>{% if current_client %}{{ current_client.full_name }}{% else %}—{% endif %}</h1>
+                <p>
+                    {% if current_client and current_client.joined_on %}Участник клуба с {{ current_client.joined_on|date:"F Y" }} · {% endif %}
+                    {% if current_client and current_client.branch %}branch {{ current_client.branch.name }}{% endif %}
+                </p>
             </div>
-            <span class="badge badge--success">active</span>
+            <span class="badge badge--success">{% if current_client %}{{ current_client.status }}{% else %}—{% endif %}</span>
         </div>
         <div class="stats-inline">
-            <div><span>Телефон</span><strong>+7 999 123-45-67</strong></div>
-            <div><span>Email</span><strong>alina@pulseforge.club</strong></div>
-            <div><span>Следующий визит</span><strong>24 мар · 18:30</strong></div>
+            <div><span>Телефон</span><strong>{% if current_client %}{{ current_client.phone }}{% else %}—{% endif %}</strong></div>
+            <div><span>Email</span><strong>{% if current_client %}{{ current_client.email }}{% else %}—{% endif %}</strong></div>
+            <div><span>Следующий визит</span><strong>{% if next_booking %}{{ next_booking.slot.starts_at|date:"d.m · H:i" }}{% else %}—{% endif %}</strong></div>
         </div>
     </article>
     <article class="card glass">
         <p class="mini-label">Персональные подсказки</p>
         <h3>Лайфстайл и активность</h3>
         <ul class="feature-list">
-            <li>Любимые форматы: HIIT, Mobility, Boxing.</li>
-            <li>Риск отмены низкий, частота посещений стабильная.</li>
-            <li>Рекомендация: продлить smart-pass за 5 дней до окончания.</li>
+            {% if ml_results %}
+                {% for result in ml_results|slice:":3" %}
+                    <li>
+                        {{ result.model.task_type }}:
+                        {% if result.churn_score %}churn={{ result.churn_score }}{% endif %}
+                        {% if result.segment_label %}segment={{ result.segment_label }}{% endif %}
+                        {% if result.recommendation_plan %}recommend={{ result.recommendation_plan.name }}{% endif %}
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li>Нет ML-данных для клиента.</li>
+            {% endif %}
         </ul>
     </article>
 </section>
 <section class="grid grid--4cols">
-    <article class="card kpi-card"><span>Активный пакет</span><strong>12 / 16 визитов</strong><small>До 12 апреля</small></article>
-    <article class="card kpi-card"><span>Посещений в марте</span><strong>9</strong><small>+2 к февралю</small></article>
-    <article class="card kpi-card"><span>Ожидающих записей</span><strong>3</strong><small>2 групповых, 1 PT</small></article>
-    <article class="card kpi-card"><span>LTV mock</span><strong>₽ 84 000</strong><small>Premium wellness</small></article>
+    <article class="card kpi-card"><span>Активный пакет</span><strong>{% if current_membership %}{{ current_membership.visits_used }} / {{ current_membership.visits_total|default:"∞" }}{% else %}—{% endif %}</strong><small>{% if current_membership %}До {{ current_membership.ends_on|date:"d.m" }}{% else %}Нет данных{% endif %}</small></article>
+    <article class="card kpi-card"><span>Посещений (10)</span><strong>{{ attendances|length }}</strong><small>Последние отметки</small></article>
+    <article class="card kpi-card"><span>Ожидающих записей</span><strong>{{ upcoming_bookings|length }}</strong><small>Ближайшие слоты</small></article>
+    <article class="card kpi-card"><span>Платежей (10)</span><strong>{{ payments|length }}</strong><small>Последние транзакции</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card">
         <div class="section-head"><h3>Контактные данные</h3><button class="btn btn--secondary" type="button">Редактировать</button></div>
         <form class="form-grid">
-            <label><span>Полное имя</span><input value="Алина Ковалева"></label>
-            <label><span>Телефон</span><input value="+7 999 123-45-67"></label>
-            <label><span>Email</span><input value="alina@pulseforge.club"></label>
-            <label><span>Предпочтительный клуб</span><input value="PulseForge Downtown"></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>Фокус на функциональном тренинге, удобны слоты после 18:00.</textarea></label>
+            <label><span>Полное имя</span><input value="{% if current_client %}{{ current_client.full_name }}{% endif %}"></label>
+            <label><span>Телефон</span><input value="{% if current_client %}{{ current_client.phone }}{% endif %}"></label>
+            <label><span>Email</span><input value="{% if current_client %}{{ current_client.email }}{% endif %}"></label>
+            <label><span>Предпочтительный клуб</span><input value="{% if current_client and current_client.branch %}{{ current_client.branch.name }}{% endif %}"></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea>{% if current_client %}{{ current_client.notes }}{% endif %}</textarea></label>
         </form>
     </article>
     <article class="card table-card">
@@ -48,9 +60,18 @@
         <table>
             <thead><tr><th>Дата</th><th>Канал</th><th>Событие</th><th>Статус</th></tr></thead>
             <tbody>
-                <tr><td>21.03</td><td>Telegram</td><td>Подтверждение записи</td><td><span class="badge badge--success">completed</span></td></tr>
-                <tr><td>18.03</td><td>Call</td><td>Продление premium-pass</td><td><span class="badge badge--info">planned</span></td></tr>
-                <tr><td>11.03</td><td>Email</td><td>Отправлен чек</td><td><span class="badge badge--neutral">sent</span></td></tr>
+                {% if interactions %}
+                    {% for interaction in interactions %}
+                        <tr>
+                            <td>{{ interaction.occurred_at|date:"d.m" }}</td>
+                            <td>{{ interaction.channel }}</td>
+                            <td>{{ interaction.kind }}</td>
+                            <td><span class="badge badge--neutral">{{ interaction.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>

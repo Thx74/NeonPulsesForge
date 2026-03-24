@@ -6,10 +6,24 @@
         <table>
             <thead><tr><th>User</th><th>Role</th><th>Unit</th><th>Status</th></tr></thead>
             <tbody>
-                <tr><td>Марина Белова</td><td>trainer</td><td>Downtown</td><td><span class="badge badge--success">active</span></td></tr>
-                <tr><td>Елена Соколова</td><td>staff</td><td>Reception</td><td><span class="badge badge--success">active</span></td></tr>
-                <tr><td>Антон Власов</td><td>manager</td><td>HQ</td><td><span class="badge badge--warn">pending</span></td></tr>
-                <tr><td>System Bot</td><td>admin</td><td>Core</td><td><span class="badge badge--neutral">service</span></td></tr>
+                {% if users %}
+                    {% for u in users %}
+                        <tr>
+                            <td>{{ u.full_name }}</td>
+                            <td>
+                                {% for ur in u.user_roles.all %}
+                                    {{ ur.role.key }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    —
+                                {% endfor %}
+                            </td>
+                            <td>{% if u.branch %}{{ u.branch.name }}{% else %}—{% endif %}</td>
+                            <td><span class="badge badge--neutral">{% if u.is_active %}active{% else %}inactive{% endif %}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>

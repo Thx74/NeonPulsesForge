@@ -6,9 +6,18 @@
         <table>
             <thead><tr><th>Клиент</th><th>Слот</th><th>Membership</th><th>Статус</th></tr></thead>
             <tbody>
-                <tr><td>Алина Ковалева</td><td>HIIT Pulse · 18:30</td><td>Unlimited Prime</td><td><span class="badge badge--success">booked</span></td></tr>
-                <tr><td>Игорь Кочетов</td><td>Boxing Pro · 19:00</td><td>Smart Pass 16</td><td><span class="badge badge--warn">waitlist</span></td></tr>
-                <tr><td>Мария Нейман</td><td>Yoga Restore · 20:00</td><td>Trial</td><td><span class="badge badge--info">planned</span></td></tr>
+                {% if bookings %}
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.client.full_name }}</td>
+                            <td>{{ booking.slot.title }} · {{ booking.slot.starts_at|date:"H:i" }}</td>
+                            <td>{% if booking.membership and booking.membership.plan %}{{ booking.membership.plan.name }}{% else %}—{% endif %}</td>
+                            <td><span class="badge badge--neutral">{{ booking.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>
@@ -17,7 +26,15 @@
         <form class="form-grid">
             <label><span>Клиент</span><input placeholder="Введите имя"></label>
             <label><span>Слот</span><input placeholder="24.03 18:30 · HIIT Pulse"></label>
-            <label><span>Абонемент</span><select><option>Unlimited Prime</option><option>Trial</option></select></label>
+            <label><span>Абонемент</span>
+                <select>
+                    {% for plan in plans %}
+                        <option value="{{ plan.id }}">{{ plan.name }}</option>
+                    {% empty %}
+                        <option>Нет данных</option>
+                    {% endfor %}
+                </select>
+            </label>
             <label><span>Комментарий</span><input placeholder="Особые пожелания"></label>
             <label class="form-grid__wide"><span>Статус</span><select><option>booked</option><option>waitlist</option><option>canceled</option></select></label>
         </form>

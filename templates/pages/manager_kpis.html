@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--4cols">
-    <article class="card kpi-card"><span>Активные абонементы</span><strong>1 284</strong><small>+6.2% MoM</small></article>
-    <article class="card kpi-card"><span>Записей на сегодня</span><strong>146</strong><small>85% capacity</small></article>
-    <article class="card kpi-card"><span>Посещений</span><strong>118</strong><small>No-show 4.8%</small></article>
-    <article class="card kpi-card"><span>Платежей за неделю</span><strong>₽ 842K</strong><small>ARPPU ₸14.9K</small></article>
+    <article class="card kpi-card"><span>Активные абонементы</span><strong>{{ kpis.active_memberships }}</strong><small>ORM</small></article>
+    <article class="card kpi-card"><span>Записей на сегодня</span><strong>{{ kpis.bookings_today }}</strong><small>ORM</small></article>
+    <article class="card kpi-card"><span>Посещений сегодня</span><strong>{{ kpis.attendances_today }}</strong><small>ORM</small></article>
+    <article class="card kpi-card"><span>Платежей за неделю</span><strong>₽ {{ kpis.payments_7d_amount }}</strong><small>ORM</small></article>
 </section>
 <section class="grid grid--hero-split">
     <article class="card chart-card">
         <div class="section-head"><h3>Revenue flow</h3><div class="tabs"><button class="tab is-active">7d</button><button class="tab">30d</button></div></div>
         <svg viewBox="0 0 420 220" class="chart-svg" role="img" aria-label="График выручки">
-            <defs><linearGradient id="revenueLine" x1="0" x2="1"><stop offset="0%" stop-color="#00D5FF"/><stop offset="100%" stop-color="#B6FF2E"/></linearGradient></defs>
+            <defs><linearGradient id="revenueLine" x1="0" x2="1"><stop offset="0%" stop-color="#E10600"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs>
             <path d="M20 180 C80 160,110 90,170 120 S270 170,320 100 S390 40,400 60" fill="none" stroke="url(#revenueLine)" stroke-width="6" stroke-linecap="round"/>
             <g fill="#9FB0D0" font-size="12"><text x="18" y="205">Mon</text><text x="120" y="205">Wed</text><text x="220" y="205">Fri</text><text x="340" y="205">Sun</text></g>
         </svg>
@@ -29,9 +29,18 @@
     <table>
         <thead><tr><th>Метрика</th><th>Значение</th><th>Тренд</th><th>Комментарий</th></tr></thead>
         <tbody>
-            <tr><td>Продления</td><td>68%</td><td><span class="badge badge--success">up</span></td><td>Сильные upsell сценарии на ресепшн.</td></tr>
-            <tr><td>No-show</td><td>4.8%</td><td><span class="badge badge--warn">watch</span></td><td>Нужны SMS-reminders на вечерние слоты.</td></tr>
-            <tr><td>PT attach rate</td><td>12%</td><td><span class="badge badge--info">stable</span></td><td>Есть потенциал у премиального сегмента.</td></tr>
+            {% if attention_points %}
+                {% for p in attention_points %}
+                    <tr>
+                        <td>{{ p.metric }}</td>
+                        <td>{{ p.value }}</td>
+                        <td><span class="badge badge--neutral">{{ p.trend }}</span></td>
+                        <td>{{ p.comment }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="4">Нет данных</td></tr>
+            {% endif %}
         </tbody>
     </table>
 </section>

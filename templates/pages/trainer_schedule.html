@@ -2,19 +2,28 @@
 {% block content %}
 <section class="grid grid--hero-split">
     <article class="card schedule-board">
-        <div class="section-head"><h3>Неделя тренера · Марина Белова</h3><span class="badge badge--info">12 slots</span></div>
+        <div class="section-head"><h3>Неделя тренера · {% if current_trainer %}{{ current_trainer.full_name }}{% else %}—{% endif %}</h3><span class="badge badge--info">{{ schedule_slots|length }} slots</span></div>
         <div class="week-grid week-grid--dense">
-            <div class="week-grid__time">07:00</div><div class="week-grid__slot cyan">HIIT Pulse</div><div class="week-grid__slot">Open slot</div><div class="week-grid__slot lime">Strength</div><div class="week-grid__slot">Recovery</div><div class="week-grid__slot pink">Bootcamp</div>
-            <div class="week-grid__time">12:00</div><div class="week-grid__slot">Consultation</div><div class="week-grid__slot cyan">TRX Lab</div><div class="week-grid__slot">Mobility</div><div class="week-grid__slot pink">PT Duo</div><div class="week-grid__slot">Open gym</div>
-            <div class="week-grid__time">18:30</div><div class="week-grid__slot lime">Functional</div><div class="week-grid__slot">PT 1:1</div><div class="week-grid__slot cyan">HIIT Pulse</div><div class="week-grid__slot">Stretch</div><div class="week-grid__slot pink">Fight fit</div>
+            {% if schedule_slots %}
+                {% for slot in schedule_slots|slice:":15" %}
+                    <div class="week-grid__time">{{ slot.starts_at|date:"H:i" }}</div>
+                    <div class="week-grid__slot">{{ slot.title }}</div>
+                {% endfor %}
+            {% else %}
+                <div class="week-grid__time">—</div><div class="week-grid__slot">Нет данных</div>
+            {% endif %}
         </div>
     </article>
     <article class="card timeline-card">
         <div class="section-head"><h3>Фокус дня</h3><button class="btn btn--secondary" type="button">План дня</button></div>
         <div class="timeline">
-            <div class="timeline__item"><strong>Подготовить 18:30 HIIT</strong><p>Проверить оборудование, отметить 2 новичков в группе.</p></div>
-            <div class="timeline__item"><strong>Review feedback</strong><p>У 3 клиентов высокий интерес к PT-бандлам.</p></div>
-            <div class="timeline__item"><strong>Отправить attendance summary</strong><p>Сдать отметки до конца смены.</p></div>
+            {% if trainer_focus_tasks %}
+                {% for task in trainer_focus_tasks %}
+                    <div class="timeline__item"><strong>{{ task.title }}</strong><p>{{ task.description|default:"—" }}</p></div>
+                {% endfor %}
+            {% else %}
+                <div class="timeline__item"><strong>Нет данных</strong><p>Задачи для тренера не найдены.</p></div>
+            {% endif %}
         </div>
     </article>
 </section>

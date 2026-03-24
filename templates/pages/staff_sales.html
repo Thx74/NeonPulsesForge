@@ -2,18 +2,26 @@
 {% block content %}
 <section class="grid grid--3cols">
     <article class="card membership-highlight"><p class="mini-label">Sales cockpit</p><h1>Продажи и продления</h1><p>Фокус на high-intent клиентах, ожидающих оплату и renewal window.</p></article>
-    <article class="card kpi-card"><span>Выручка за смену</span><strong>₽ 214 000</strong><small>12 транзакций</small></article>
-    <article class="card kpi-card"><span>Продлений сегодня</span><strong>19</strong><small>Конверсия 68%</small></article>
+    <article class="card kpi-card"><span>Выручка за смену</span><strong>₽ {{ sales_summary.shift_revenue }}</strong><small>{{ sales_summary.shift_transactions }} транзакций</small></article>
+    <article class="card kpi-card"><span>Продлений сегодня</span><strong>{{ sales_summary.renewals_today }}</strong><small>Демо-метрика</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card">
         <div class="section-head"><h3>Продать абонемент</h3><span class="badge badge--success">memberships</span></div>
         <form class="form-grid">
             <label><span>Клиент</span><input placeholder="Мария Нейман"></label>
-            <label><span>План</span><select><option>Unlimited Prime</option><option>Smart Pass 16</option><option>Recovery Plus</option></select></label>
-            <label><span>Стоимость</span><input value="16900"></label>
+            <label><span>План</span>
+                <select>
+                    {% for plan in plans %}
+                        <option value="{{ plan.id }}">{{ plan.name }}</option>
+                    {% empty %}
+                        <option>Нет данных</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Стоимость</span><input value=""></label>
             <label><span>Способ оплаты</span><select><option>Карта</option><option>СБП</option><option>Наличные</option></select></label>
-            <label><span>Дата старта</span><input type="date" value="2026-03-24"></label>
+            <label><span>Дата старта</span><input type="date" value=""></label>
             <label><span>Срок</span><select><option>30 дней</option><option>90 дней</option></select></label>
             <label class="form-grid__wide"><span>Комментарий</span><textarea>Добавить бонус: 1 гостевой визит.</textarea></label>
         </form>
@@ -23,9 +31,18 @@
         <table>
             <thead><tr><th>Клиент</th><th>План</th><th>Сумма</th><th>Статус</th></tr></thead>
             <tbody>
-                <tr><td>Алина Ковалева</td><td>Unlimited Prime</td><td>₽ 16 900</td><td><span class="badge badge--success">paid</span></td></tr>
-                <tr><td>Игорь Кочетов</td><td>Smart Pass 16</td><td>₽ 12 500</td><td><span class="badge badge--warn">pending</span></td></tr>
-                <tr><td>Людмила Сова</td><td>PT Bundle</td><td>₽ 21 000</td><td><span class="badge badge--danger">failed</span></td></tr>
+                {% if payments %}
+                    {% for payment in payments %}
+                        <tr>
+                            <td>{{ payment.client.full_name }}</td>
+                            <td>{% if payment.membership and payment.membership.plan %}{{ payment.membership.plan.name }}{% else %}—{% endif %}</td>
+                            <td>₽ {{ payment.amount }}</td>
+                            <td><span class="badge badge--neutral">{{ payment.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>

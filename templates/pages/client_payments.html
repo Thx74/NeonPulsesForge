@@ -1,18 +1,27 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--3cols">
-    <article class="card kpi-card"><span>Оплачено в этом месяце</span><strong>₽ 16 900</strong><small>1 успешная транзакция</small></article>
-    <article class="card kpi-card"><span>Метод по умолчанию</span><strong>Visa •• 4458</strong><small>Secure card token</small></article>
-    <article class="card kpi-card"><span>Открытые счета</span><strong>0</strong><small>Всё закрыто</small></article>
+    <article class="card kpi-card"><span>Оплачено в этом месяце</span><strong>₽ {% if payment_stats %}{{ payment_stats.paid_month_amount }}{% else %}0{% endif %}</strong><small>{% if payment_stats %}{{ payment_stats.paid_month_count }} транзакций{% else %}0 транзакций{% endif %}</small></article>
+    <article class="card kpi-card"><span>Метод по умолчанию</span><strong>{% if payment_stats and payment_stats.default_method %}{{ payment_stats.default_method }}{% else %}—{% endif %}</strong><small>Из последнего платежа</small></article>
+    <article class="card kpi-card"><span>Открытые счета</span><strong>0</strong><small>Демо (нет инвойсов)</small></article>
 </section>
 <section class="card table-card">
     <div class="section-head"><h3>История платежей</h3><button class="btn btn--primary" type="button">Оплатить снова</button></div>
     <table>
         <thead><tr><th>Дата</th><th>Назначение</th><th>Сумма</th><th>Статус</th></tr></thead>
         <tbody>
-            <tr><td>13.03 10:42</td><td>Unlimited Prime renewal</td><td>₽ 16 900</td><td><span class="badge badge--success">paid</span></td></tr>
-            <tr><td>07.02 12:18</td><td>Smart Pass 16</td><td>₽ 12 500</td><td><span class="badge badge--success">paid</span></td></tr>
-            <tr><td>05.01 08:20</td><td>Intro Pack</td><td>₽ 5 900</td><td><span class="badge badge--danger">failed</span></td></tr>
+            {% if payments %}
+                {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.paid_at|date:"d.m H:i" }}</td>
+                        <td>{% if payment.membership and payment.membership.plan %}{{ payment.membership.plan.name }}{% else %}{{ payment.comment|default:"—" }}{% endif %}</td>
+                        <td>₽ {{ payment.amount }}</td>
+                        <td><span class="badge badge--neutral">{{ payment.status }}</span></td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="4">Нет данных</td></tr>
+            {% endif %}
         </tbody>
     </table>
 </section>

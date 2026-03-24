@@ -1,0 +1,23 @@
+{
+  "name": "865e4f5af9e5077",
+  "version": "1.0.0",
+  "description": "Демо-проект на **Django** с готовым UI-каркасом CRM для фитнес-клуба: единый layout (sidebar/topbar), набор страниц под разные роли (клиент/персонал/тренер/менеджер/админ) и статические мок-данные в шаблонах. Бэкенд-логика, авторизация и модели БД в текущей версии намеренно минимальны — проект больше про структуру интерфейса и навигации.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zyf2021/NeonPulseCRM.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/zyf2021/NeonPulseCRM/issues"
+  },
+  "homepage": "https://github.com/zyf2021/NeonPulseCRM#readme",
+  "dependencies": {
+    "html2canvas": "^1.4.1"
+  }
+}

@@ -4,9 +4,14 @@
     <article class="card schedule-board">
         <div class="section-head"><h3>Управление недельным расписанием</h3><button class="btn btn--primary" type="button">Создать слот</button></div>
         <div class="week-grid week-grid--dense">
-            <div class="week-grid__time">07:00</div><div class="week-grid__slot cyan">HIIT / Марина</div><div class="week-grid__slot">Yoga / Сабина</div><div class="week-grid__slot pink">Boxing / Илья</div><div class="week-grid__slot lime">Cycle / Артём</div><div class="week-grid__slot">Rest Day</div>
-            <div class="week-grid__time">13:00</div><div class="week-grid__slot">Pilates</div><div class="week-grid__slot pink">TRX</div><div class="week-grid__slot">Functional</div><div class="week-grid__slot cyan">Dance</div><div class="week-grid__slot lime">Mobility</div>
-            <div class="week-grid__time">20:00</div><div class="week-grid__slot lime">Open gym</div><div class="week-grid__slot">Stretch</div><div class="week-grid__slot cyan">Bootcamp</div><div class="week-grid__slot">Core</div><div class="week-grid__slot pink">Fight fit</div>
+            {% if schedule_slots %}
+                {% for slot in schedule_slots|slice:":15" %}
+                    <div class="week-grid__time">{{ slot.starts_at|date:"H:i" }}</div>
+                    <div class="week-grid__slot">{{ slot.title }} / {{ slot.trainer.full_name }}</div>
+                {% endfor %}
+            {% else %}
+                <div class="week-grid__time">—</div><div class="week-grid__slot">Нет данных</div>
+            {% endif %}
         </div>
     </article>
     <article class="card">

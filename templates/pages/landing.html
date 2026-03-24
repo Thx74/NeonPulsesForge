@@ -2,53 +2,35 @@
 {% block content %}
 <section class="hero card hero-panel">
     <div>
-        <p class="hero__eyebrow">PulseForge Club demo kit</p>
-        <h1>Неоновый каркас CRM для спортивного клуба — без БД, но уже как продукт.</h1>
-        <p class="hero__lead">Тёмная интерфейсная система с чистой типографикой, карточками KPI, маршрутами ролей и готовыми макетами расписания, платежей, CRM и администрирования.</p>
+        <p class="hero__eyebrow">Спортфитнес CRM · демо</p>
+        <h1>Главная</h1>
+        <!-- <p class="hero__lead">Тёмная интерфейсная система с чистой типографикой, карточками KPI, маршрутами ролей и готовыми макетами расписания, платежей, CRM и администрирования.</p> -->
         <div class="hero__actions">
-            <a class="btn btn--primary" href="/demo">Открыть демо</a>
+            <a class="btn btn--primary" href="/demo">Открыть меню</a>
             <a class="btn btn--secondary" href="/manager/kpis">Смотреть KPI</a>
         </div>
-        <div class="hero__chips">
+        <!--<div class="hero__chips">
             <span class="badge badge--info">Django templates</span>
             <span class="badge badge--success">Ready for runserver</span>
             <span class="badge badge--neutral">No auth / no migrations required</span>
-        </div>
+        </div>-->
     </div>
     <div class="hero__metrics">
         <article class="metric-tile glass">
             <span>Записей сегодня</span>
-            <strong>146</strong>
+            <strong>{{ branches|length }}</strong>
             <small>+12% к прошлой неделе</small>
         </article>
         <article class="metric-tile glass">
             <span>Активные абонементы</span>
-            <strong>1 284</strong>
+            <strong>{{ plans|length }}</strong>
             <small>87 продлений в очереди</small>
         </article>
         <article class="metric-tile glass">
             <span>Выручка 7 дней</span>
-            <strong>₽ 842K</strong>
+            <strong>{% if plans %}₽ {{ plans.0.price }}{% else %}—{% endif %}</strong>
             <small>Peak: премиум + PT</small>
         </article>
     </div>
-</section>
-
-<section class="grid grid--3cols">
-    <article class="card feature-card">
-        <p class="mini-label">Design system</p>
-        <h3>Единый layout</h3>
-        <p>Фиксированный sidebar, topbar, стек карточек, таблицы, формы и статус-бейджи для всех ролей.</p>
-    </article>
-    <article class="card feature-card">
-        <p class="mini-label">Operations</p>
-        <h3>Маршруты по ролям</h3>
-        <p>Клиент, ресепшн, тренер, управляющий и системный администратор — у каждого свой сценарий.</p>
-    </article>
-    <article class="card feature-card">
-        <p class="mini-label">Scalability</p>
-        <h3>Привязка к БД</h3>
-        <p>На каждой странице показаны связанные таблицы, чтобы интерфейс сразу говорил на языке будущей схемы.</p>
-    </article>
 </section>
 {% endblock %}

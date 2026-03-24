@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--3cols">
-    <article class="card kpi-card"><span>Check-ins today</span><strong>118</strong><small>14 ещё ожидаются</small></article>
-    <article class="card kpi-card"><span>No show</span><strong>6</strong><small>4.8%</small></article>
-    <article class="card kpi-card"><span>Списаний пакета</span><strong>102</strong><small>Автоматизировано</small></article>
+    <article class="card kpi-card"><span>Check-ins (лента)</span><strong>{{ attendances|length }}</strong><small>Последние отметки</small></article>
+    <article class="card kpi-card"><span>No show</span><strong>{% if staff_attendance_stats %}{{ staff_attendance_stats.no_show }}{% else %}—{% endif %}</strong><small>Демо</small></article>
+    <article class="card kpi-card"><span>Списаний пакета</span><strong>{% if staff_attendance_stats %}{{ staff_attendance_stats.counted }}{% else %}—{% endif %}</strong><small>counted/completed</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card table-card">
@@ -11,9 +11,18 @@
         <table>
             <thead><tr><th>Клиент</th><th>Слот</th><th>Check-in</th><th>Статус</th></tr></thead>
             <tbody>
-                <tr><td>Алина Ковалева</td><td>HIIT Pulse</td><td>18:24</td><td><span class="badge badge--success">completed</span></td></tr>
-                <tr><td>Мария Нейман</td><td>Trial Yoga</td><td>18:58</td><td><span class="badge badge--info">planned</span></td></tr>
-                <tr><td>Игорь Кочетов</td><td>Boxing Pro</td><td>—</td><td><span class="badge badge--danger">no_show</span></td></tr>
+                {% if attendances %}
+                    {% for attendance in attendances %}
+                        <tr>
+                            <td>{{ attendance.client.full_name }}</td>
+                            <td>{% if attendance.slot %}{{ attendance.slot.title }}{% else %}—{% endif %}</td>
+                            <td>{{ attendance.visited_at|date:"H:i" }}</td>
+                            <td><span class="badge badge--neutral">{{ attendance.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Нет данных</td></tr>
+                {% endif %}
             </tbody>
         </table>
     </article>
