@@ -3,11 +3,15 @@ from pathlib import Path
 
 from django.conf import settings
 from django.http import JsonResponse
+from django.shortcuts import redirect, render
 from django.views.generic import TemplateView
 from django.db.models import Count, Prefetch, Q, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.models import User as DjangoUser
 
 from crm.models import (
     Attendance,
@@ -720,3 +724,39 @@ def save_page_screenshot(request):
             out.write(chunk)
 
     return JsonResponse({"ok": True, "filename": filename, "url_path": url_path})
+
+
+@require_http_methods(["GET", "POST"])
+def login_view(request):
+    error = ""
+    next_url = request.GET.get("next") or request.POST.get("next") or "/"
+
+    if request.method == "POST":
+        identifier = (request.POST.get("identifier") or "").strip()
+        password = request.POST.get("password") or ""
+
+        user = authenticate(request, username=identifier, password=password)
+        if user is None and identifier:
+            candidate = DjangoUser.objects.filter(email__iexact=identifier).only("username").first()
+            if candidate:
+                user = authenticate(request, username=candidate.username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect(next_url)
+
+        error = "Неверный логин или пароль."
+
+    context = {
+        "page_key": "auth_login",
+        "title": "Вход в систему",
+        "eyebrow": "Спортфитнес CRM",
+        "db_tables": "",
+        "page_type": "marketing",
+        "global_menu": GLOBAL_MENU,
+        "role_menus": ROLE_MENUS,
+        "current_role": "client",
+        "error": error,
+        "next": next_url,
+    }
+    return render(request, "pages/auth_login.html", context)

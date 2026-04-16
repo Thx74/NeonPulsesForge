@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid" style="max-width: 920px; margin-left: auto; margin-right: auto;">
+    <article class="card">
+        <div class="section-head">
+            <div>
+                <p class="mini-label">Авторизация</p>
+                <h1>Вход в Спортфитнес CRM</h1>
+                <p style="margin-top: 8px;">Введите учётные данные для доступа к персональным разделам и данным клуба.</p>
+            </div>
+        </div>
+
+        {% if error %}
+            <div class="card" style="padding: 14px 16px; border-radius: 16px; margin-bottom: 16px; border: 1px solid rgba(255, 59, 59, .28); background: rgba(255, 59, 59, .06);">
+                <strong style="display:block; margin-bottom: 4px;">Ошибка входа</strong>
+                <p style="margin: 0;">{{ error }}</p>
+            </div>
+        {% endif %}
+
+        <form method="post" class="form-grid" autocomplete="on">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <label>
+                <span>Email или логин</span>
+                <input name="identifier" type="text" inputmode="email" autocomplete="username" placeholder="name@company.ru" required>
+            </label>
+
+            <label>
+                <span>Пароль</span>
+                <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            </label>
+
+            <div class="form-grid__wide" style="display:flex; align-items:center; justify-content:space-between; gap: 12px; flex-wrap: wrap;">
+                <label style="display:flex; align-items:center; gap: 10px;">
+                    <input type="checkbox" checked style="width:auto; accent-color: var(--accent-cyan);">
+                    <span>Оставаться в системе на этом устройстве</span>
+                </label>
+                <a class="nav-link" href="/demo" style="padding: 8px 12px;">Перейти в демо-режим</a>
+            </div>
+
+            <div class="form-grid__wide" style="display:flex; align-items:center; justify-content:flex-end; gap: 12px; flex-wrap: wrap;">
+                <a class="btn btn--secondary" href="/">На главную</a>
+                <button class="btn btn--primary" type="submit">Войти</button>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}
+
