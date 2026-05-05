@@ -2,20 +2,46 @@
 {% block content %}
 <section class="grid grid--2cols">
     <article class="card">
-        <div class="section-head"><h3>Фильтры аудита</h3><button class="btn btn--primary" type="button">Применить</button></div>
-        <form class="form-grid">
-            <label><span>User</span><input placeholder="manager@pulseforge.club"></label>
-            <label><span>Entity</span><select><option>payments</option><option>memberships</option><option>users</option></select></label>
-            <label><span>Action</span><select><option>create</option><option>update</option><option>delete</option></select></label>
-            <label><span>Дата</span><input type="date" value="2026-03-23"></label>
+        <div class="section-head"><h3>Фильтры аудита</h3><span class="badge badge--info">GET</span></div>
+        <form class="form-grid" method="get" action="/admin/audit">
+            <label><span>Пользователь</span><input name="user" value="{{ request.GET.user|default:'' }}" placeholder="manager@pulseforge.club"></label>
+            <label><span>Сущность</span>
+                <select name="entity">
+                    <option value="">Все</option>
+                    {% for entity in audit_entities %}
+                    <option value="{{ entity.code }}" {% if request.GET.entity == entity.code %}selected{% endif %}>{{ entity.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Действие</span>
+                <select name="action">
+                    <option value="">Все</option>
+                    {% for action in audit_actions %}
+                    <option value="{{ action.code }}" {% if request.GET.action == action.code %}selected{% endif %}>{{ action.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Результат</span>
+                <select name="result">
+                    <option value="">Все</option>
+                    {% for result in audit_results %}
+                    <option value="{{ result.code }}" {% if request.GET.result == result.code %}selected{% endif %}>{{ result.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Дата</span><input name="date" type="date" value="{{ request.GET.date|default:'' }}"></label>
+            <label><span>Поиск</span><input name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="Payload или сущность"></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Применить</button>
+            </div>
         </form>
     </article>
-    <article class="card kpi-card"><span>Событий за 24 часа</span><strong>{{ audit_24h_count }}</strong><small>Данные из AuditEvent</small></article>
+    <article class="card kpi-card"><span>Событий за 24 часа</span><strong>{{ audit_24h_count }}</strong><small>Общий поток AuditEvent</small></article>
 </section>
 <section class="card table-card">
-    <div class="section-head"><h3>Лента audit_log</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Поиск по сущности"></div></div>
+    <div class="section-head"><h3>Лента аудита</h3><span class="badge badge--neutral">{{ audit_events|length }} событий</span></div>
     <table>
-        <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Result</th></tr></thead>
+        <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Сущность</th><th>Результат</th></tr></thead>
         <tbody>
             {% if audit_events %}
                 {% for ev in audit_events %}

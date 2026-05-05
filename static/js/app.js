@@ -1,27 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const body = document.body;
-    const roleSwitcher = document.getElementById('roleSwitcher');
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
-    const storageKey = 'pulseforge-demo-role';
-    const defaultRole = body.dataset.defaultRole || 'client';
-
-    const applyRole = (role) => {
-        document.querySelectorAll('[data-role-menu]').forEach((menu) => {
-            menu.hidden = menu.dataset.roleMenu !== role;
-        });
-        if (roleSwitcher) {
-            roleSwitcher.value = role;
-        }
-        localStorage.setItem(storageKey, role);
-    };
-
-    const savedRole = localStorage.getItem(storageKey) || defaultRole;
-    applyRole(savedRole);
-
-    if (roleSwitcher) {
-        roleSwitcher.addEventListener('change', (event) => applyRole(event.target.value));
-    }
 
     if (sidebarToggle && sidebar) {
         sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('is-open'));

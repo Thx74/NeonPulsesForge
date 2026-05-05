@@ -2,13 +2,53 @@
 {% block content %}
 <section class="grid grid--2cols">
     <article class="card">
-        <div class="section-head"><h3>Отметить посещения</h3><button class="btn btn--primary" type="button">Сохранить draft</button></div>
-        <form class="form-grid">
-            <label><span>Слот</span><input value="{% if attendances and attendances.0 and attendances.0.slot %}{{ attendances.0.slot.starts_at|date:'d.m · H:i' }} · {{ attendances.0.slot.title }}{% else %}{% endif %}"></label>
-            <label><span>Тренер</span><input value="{% if current_trainer %}{{ current_trainer.full_name }}{% endif %}"></label>
-            <label><span>Клиент</span><input placeholder="Мария Нейман"></label>
-            <label><span>Статус</span><select><option>completed</option><option>late</option><option>no_show</option></select></label>
-            <label class="form-grid__wide"><span>Coach note</span><textarea>Новичок, хорошая выносливость, предложить recovery class.</textarea></label>
+        <div class="section-head"><h3>Отметить посещения</h3><span class="badge badge--info">POST</span></div>
+        <form class="form-grid" method="post" action="/trainer/attendances/save">
+            {% csrf_token %}
+            <label><span>Бронирование</span>
+                <select name="booking">
+                    <option value="">Без бронирования</option>
+                    {% for booking in trainer_attendance_bookings %}
+                        <option value="{{ booking.id }}">{{ booking.client.full_name }} · {{ booking.slot.starts_at|date:"d.m H:i" }} · {{ booking.slot.title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Клиент</span>
+                <select name="client" required>
+                    {% for booking in trainer_attendance_bookings %}
+                        <option value="{{ booking.client.id }}">{{ booking.client.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Слот</span>
+                <select name="slot" required>
+                    {% for booking in trainer_attendance_bookings %}
+                        <option value="{{ booking.slot.id }}">{{ booking.slot.starts_at|date:"d.m H:i" }} · {{ booking.slot.title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Абонемент</span>
+                <select name="membership">
+                    <option value="">Без абонемента</option>
+                    {% for booking in trainer_attendance_bookings %}
+                        {% if booking.membership %}
+                            <option value="{{ booking.membership.id }}">{{ booking.membership.plan.name }} · {{ booking.client.full_name }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Время визита</span><input name="visited_at" type="datetime-local" value="{{ trainer_attendance_defaults.visited_at }}" required></label>
+            <label><span>Статус</span>
+                <select name="status_ref" required>
+                    {% for status in trainer_attendance_statuses %}
+                        <option value="{{ status.id }}">{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-grid__wide"><span>Комментарий тренера</span><input name="trainer_note" placeholder="Короткая заметка для журнала"></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Сохранить отметку</button>
+            </div>
         </form>
     </article>
     <article class="card table-card">

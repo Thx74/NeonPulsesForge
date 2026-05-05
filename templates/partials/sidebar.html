@@ -7,16 +7,21 @@
         </div>
     </div>
 
-    <label class="role-switcher">
-        <span>Роль</span>
-        <select id="roleSwitcher">
-            <option value="client">Клиент</option>
-            <option value="staff">Ресепшн / персонал</option>
-            <option value="trainer">Тренер</option>
-            <option value="manager">Управляющий</option>
-            <option value="admin">Сисадмин</option>
-        </select>
-    </label>
+    <div class="role-switcher">
+        {% if request.user.is_authenticated %}
+            <span>Аккаунт</span>
+            <div class="card glass" style="padding: 12px 14px;">
+                <strong style="display:block;">{{ request.user.full_name|default:request.user.email }}</strong>
+                <small style="display:block; margin-top: 6px; opacity: .8;">{{ request.user.email }}</small>
+                {% if user_role_keys %}
+                    <small style="display:block; margin-top: 8px; opacity: .8;">Роли: {{ user_role_keys|join:", " }}</small>
+                {% endif %}
+            </div>
+        {% else %}
+            <span>Доступ</span>
+            <a class="btn btn--secondary" href="/auth/login">Войти</a>
+        {% endif %}
+    </div>
 
     <nav class="sidebar__nav">
         <div class="nav-group">
@@ -44,6 +49,12 @@
         <p class="mini-label">Club pulse</p>
         <strong>84% загрузки</strong>
         <p>Prime time почти заполнен. Продвигайте утренние слоты и свободные тренировки.</p>
+        {% if request.user.is_authenticated %}
+        <form method="post" action="/auth/logout" style="margin-bottom: 10px;">
+            {% csrf_token %}
+            <button class="btn btn--secondary" type="submit">Выйти</button>
+        </form>
+        {% endif %}
         <button class="btn btn--secondary" type="button" data-toast="Фронтенд-уведомление готово">Показать уведомление</button>
     </div>
 </aside>

@@ -2,15 +2,20 @@
 {% block content %}
 <section class="grid grid--4cols">
     <article class="card kpi-card"><span>Клиентов в списке</span><strong>{{ clients|length }}</strong><small>Фильтр: {% if selected_branch %}{{ selected_branch.name }}{% else %}все филиалы{% endif %}</small></article>
-    <article class="card kpi-card"><span>Активных</span><strong>{{ clients|length }}</strong><small>Демо (без сегментации)</small></article>
+    <article class="card kpi-card"><span>Активных</span><strong>{{ clients|length }}</strong><small>По текущей выборке</small></article>
     <article class="card kpi-card"><span>Филиалов</span><strong>{{ branches|length }}</strong><small>Branch</small></article>
-    <article class="card kpi-card"><span>CRM</span><strong>—</strong><small>Без действий</small></article>
+    <article class="card kpi-card"><span>CRUD</span><strong>Live</strong><small>Создание и редактирование клиента</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card table-card">
-        <div class="section-head"><h3>Клиентская база</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Имя, телефон, статус"></div></div>
+        <div class="section-head">
+            <h3>Клиентская база</h3>
+            <form method="get" action="/staff/clients" class="search-field search-field--compact">
+                <span>⌕</span><input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Имя, телефон, email">
+            </form>
+        </div>
         <table>
-            <thead><tr><th>Full name ⇅</th><th>Phone</th><th>Membership</th><th>CRM</th></tr></thead>
+            <thead><tr><th>Full name ⇅</th><th>Phone</th><th>Status</th><th>CRM</th><th></th></tr></thead>
             <tbody>
                 {% if clients %}
                     {% for client in clients %}
@@ -19,22 +24,46 @@
                             <td>{{ client.phone }}</td>
                             <td><span class="badge badge--neutral">{{ client.status }}</span></td>
                             <td>{% if client.notes %}{{ client.notes }}{% else %}—{% endif %}</td>
+                            <td><a class="btn btn--secondary" href="/staff/clients?edit_client_id={{ client.id }}">Редактировать</a></td>
                         </tr>
                     {% endfor %}
                 {% else %}
-                    <tr><td colspan="4">Нет данных</td></tr>
+                    <tr><td colspan="5">Нет данных</td></tr>
                 {% endif %}
             </tbody>
         </table>
     </article>
     <article class="card">
-        <div class="section-head"><h3>Создать CRM-событие</h3><button class="btn btn--secondary" type="button">Шаблоны</button></div>
-        <form class="form-grid">
-            <label><span>Клиент</span><input placeholder="Алина Ковалева"></label>
-            <label><span>Канал</span><select><option>Call</option><option>Telegram</option><option>Email</option></select></label>
-            <label><span>Тип события</span><select><option>Follow-up</option><option>Upsell</option><option>Reminder</option></select></label>
-            <label><span>Дата</span><input type="datetime-local" value="2026-03-23T12:00"></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>Напомнить о продлении премиального пакета и предложить PT-бандл.</textarea></label>
+        <div class="section-head">
+            <h3>{% if editing_client %}Редактировать клиента{% else %}Создать клиента{% endif %}</h3>
+            {% if editing_client %}<a class="btn btn--secondary" href="/staff/clients">Новый</a>{% endif %}
+        </div>
+        <form class="form-grid" method="post" action="/staff/clients/save" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if editing_client %}<input type="hidden" name="client_id" value="{{ editing_client.id }}">{% endif %}
+            <label><span>Имя</span><input name="full_name" value="{{ editing_client.full_name|default:'' }}" placeholder="Алина Ковалева" required></label>
+            <label><span>Телефон</span><input name="phone" value="{{ editing_client.phone|default:'' }}" placeholder="+7 900 000-00-00"></label>
+            <label><span>Email</span><input name="email" type="email" value="{{ editing_client.email|default:'' }}" placeholder="client@pulseforge.club"></label>
+            <label><span>Филиал</span>
+                <select name="branch" required>
+                    {% for branch in branches %}
+                    <option value="{{ branch.id }}" {% if editing_client and editing_client.branch_id == branch.id %}selected{% endif %}>{{ branch.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Статус</span>
+                <select name="status_ref" required>
+                    {% for status in client_statuses %}
+                    <option value="{{ status.id }}" {% if editing_client and editing_client.status_ref_id == status.id %}selected{% endif %}>{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Дата вступления</span><input name="joined_on" type="date" value="{% if editing_client and editing_client.joined_on %}{{ editing_client.joined_on|date:'Y-m-d' }}{% endif %}"></label>
+            <label class="form-grid__wide"><span>Фото профиля</span><input name="photo" type="file" accept="image/*"></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea name="notes">{{ editing_client.notes|default:'' }}</textarea></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">{% if editing_client %}Сохранить{% else %}Создать{% endif %}</button>
+            </div>
         </form>
     </article>
 </section>

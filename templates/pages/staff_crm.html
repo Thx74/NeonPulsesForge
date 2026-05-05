@@ -1,8 +1,29 @@
 {% extends 'base.html' %}
 {% block content %}
+<section class="card">
+    <div class="section-head">
+        <h3>Фильтр CRM по риску оттока</h3>
+        <span class="badge badge--info">GET</span>
+    </div>
+    <form class="form-grid" method="get" action="">
+        <label>
+            <span>Фильтр риска</span>
+            <select name="risk">
+                <option value="">Все клиенты</option>
+                <option value="high" {% if risk_filter == "high" %}selected{% endif %}>Высокий риск оттока</option>
+            </select>
+        </label>
+        {% if selected_branch %}
+            <input type="hidden" name="branch_id" value="{{ selected_branch.id }}">
+        {% endif %}
+        <div style="display:flex; align-items:flex-end;">
+            <button class="btn btn--primary" type="submit">Применить</button>
+        </div>
+    </form>
+</section>
 <section class="grid grid--2cols">
     <article class="card table-card">
-        <div class="section-head"><h3>CRM-очередь</h3><button class="btn btn--primary" type="button">Новое событие</button></div>
+        <div class="section-head"><h3>CRM-очередь</h3><span class="badge badge--info">{{ interactions|length }} событий</span></div>
         <table>
             <thead><tr><th>Клиент</th><th>Тип</th><th>Канал</th><th>Статус</th></tr></thead>
             <tbody>
@@ -21,13 +42,73 @@
             </tbody>
         </table>
     </article>
-    <article class="card timeline-card">
-        <div class="section-head"><h3>Сценарии смены</h3><span class="badge badge--neutral">crm_events</span></div>
-        <div class="timeline">
-            <div class="timeline__item"><strong>09:00</strong><p>Отправить welcome-пакет новым trial-клиентам.</p></div>
-            <div class="timeline__item"><strong>14:00</strong><p>Сделать follow-up по 7 клиентам с истекающими пакетами.</p></div>
-            <div class="timeline__item"><strong>20:30</strong><p>Собрать no-show и отправить короткий push с релевантным предложением.</p></div>
-        </div>
+    <article class="card table-card">
+        <div class="section-head"><h3>Клиенты высокого риска</h3><span class="badge badge--info">{{ high_churn_clients|length }} клиентов</span></div>
+        <table>
+            <thead><tr><th>Клиент</th><th>Risk score</th><th>Risk band</th><th>Топ фактор</th></tr></thead>
+            <tbody>
+                {% if high_churn_clients %}
+                    {% for result in high_churn_clients %}
+                        <tr>
+                            <td>{{ result.client.full_name }}</td>
+                            <td>{{ result.churn_score }}</td>
+                            <td><span class="badge badge--neutral">{{ result.risk_band|default:"high" }}</span></td>
+                            <td>{% if result.top_factors %}{{ result.top_factors.0.feature_label|default:result.top_factors.0.feature }}{% else %}—{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="4">Пока нет клиентов с высоким рассчитанным риском.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
     </article>
+</section>
+<section class="card">
+    <div class="section-head"><h3>Создать CRM-событие</h3><span class="badge badge--info">POST</span></div>
+    <form class="form-grid" method="post" action="/staff/crm/save">
+        {% csrf_token %}
+        <label><span>Клиент</span>
+            <select name="client">
+                <option value="">Без клиента</option>
+                {% for client in crm_clients %}
+                    <option value="{{ client.id }}">{{ client.full_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label><span>Лид</span>
+            <select name="lead">
+                <option value="">Без лида</option>
+                {% for lead in leads %}
+                    <option value="{{ lead.id }}">{{ lead.full_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label><span>Тип</span>
+            <select name="kind_ref" required>
+                {% for kind in interaction_kinds %}
+                    <option value="{{ kind.id }}">{{ kind.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label><span>Канал</span>
+            <select name="channel_ref" required>
+                {% for channel in interaction_channels %}
+                    <option value="{{ channel.id }}">{{ channel.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label><span>Статус</span>
+            <select name="status_ref" required>
+                {% for status in interaction_statuses %}
+                    <option value="{{ status.id }}">{{ status.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label><span>Дата и время</span><input name="occurred_at" type="datetime-local" value="{{ crm_defaults.occurred_at }}" required></label>
+        <label class="form-grid__wide"><span>Комментарий</span><textarea name="notes" placeholder="Комментарий по коммуникации"></textarea></label>
+        <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+            <button class="btn btn--primary" type="submit">Сохранить событие</button>
+        </div>
+    </form>
 </section>
 {% endblock %}

@@ -2,7 +2,7 @@
 {% block content %}
 <section class="grid grid--hero-split">
     <article class="card schedule-board">
-        <div class="section-head"><h3>Управление недельным расписанием</h3><button class="btn btn--primary" type="button">Создать слот</button></div>
+        <div class="section-head"><h3>Управление недельным расписанием</h3><span class="badge badge--info">schedule_slots</span></div>
         <div class="week-grid week-grid--dense">
             {% if schedule_slots %}
                 {% for slot in schedule_slots|slice:":15" %}
@@ -16,13 +16,43 @@
     </article>
     <article class="card">
         <div class="section-head"><h3>Создать слот</h3><span class="badge badge--info">schedule_slots</span></div>
-        <form class="form-grid">
-            <label><span>Workout type</span><input placeholder="HIIT Pulse"></label>
-            <label><span>Тренер</span><input placeholder="Марина Б."></label>
-            <label><span>Зал</span><select><option>Blue room</option><option>Arena</option></select></label>
-            <label><span>Филиал</span><select><option>Downtown</option><option>Riverside</option></select></label>
-            <label><span>Дата и время</span><input type="datetime-local" value="2026-03-24T18:30"></label>
-            <label><span>Лимит</span><input value="16"></label>
+        <form class="form-grid" method="post" action="/staff/schedule/save">
+            {% csrf_token %}
+            <label><span>Тип занятия</span><input name="title" placeholder="HIIT Pulse" required></label>
+            <label><span>Тренер</span>
+                <select name="trainer" required>
+                    {% for trainer in trainers %}
+                    <option value="{{ trainer.id }}">{{ trainer.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Зал</span>
+                <select name="room" required>
+                    {% for room in rooms %}
+                    <option value="{{ room.id }}">{{ room.branch.name }} / {{ room.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Филиал</span>
+                <select name="branch" required>
+                    {% for branch in branches %}
+                    <option value="{{ branch.id }}" {% if selected_branch and selected_branch.id == branch.id %}selected{% endif %}>{{ branch.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Начало</span><input name="starts_at" type="datetime-local" value="{{ slot_form_defaults.starts_at }}" required></label>
+            <label><span>Окончание</span><input name="ends_at" type="datetime-local" value="{{ slot_form_defaults.ends_at }}" required></label>
+            <label><span>Лимит</span><input name="capacity" type="number" min="1" value="16" required></label>
+            <label><span>Статус</span>
+                <select name="status_ref" required>
+                    {% for status in slot_statuses %}
+                    <option value="{{ status.id }}">{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Создать слот</button>
+            </div>
         </form>
     </article>
 </section>

@@ -1,28 +1,89 @@
 {% extends 'base.html' %}
 {% block content %}
+<section class="grid grid--4cols">
+    <article class="card kpi-card"><span>Слотов на 7 дней</span><strong>{{ trainer_schedule_stats.slots_total|default:0 }}</strong><small>Ближайшее окно расписания</small></article>
+    <article class="card kpi-card"><span>Сегодня</span><strong>{{ trainer_schedule_stats.slots_today|default:0 }}</strong><small>Занятий на текущий день</small></article>
+    <article class="card kpi-card"><span>Записей</span><strong>{{ trainer_schedule_stats.booked_clients_total|default:0 }}</strong><small>Всего клиентов в показанных слотах</small></article>
+    <article class="card kpi-card"><span>Открытых задач</span><strong>{{ trainer_open_tasks_count|default:0 }}</strong><small>По клиентам тренера</small></article>
+</section>
 <section class="grid grid--hero-split">
     <article class="card schedule-board">
-        <div class="section-head"><h3>Неделя тренера · {% if current_trainer %}{{ current_trainer.full_name }}{% else %}—{% endif %}</h3><span class="badge badge--info">{{ schedule_slots|length }} slots</span></div>
-        <div class="week-grid week-grid--dense">
-            {% if schedule_slots %}
-                {% for slot in schedule_slots|slice:":15" %}
-                    <div class="week-grid__time">{{ slot.starts_at|date:"H:i" }}</div>
-                    <div class="week-grid__slot">{{ slot.title }}</div>
+        <div class="section-head"><h3>Расписание тренера · {% if current_trainer %}{{ current_trainer.full_name }}{% else %}—{% endif %}</h3><span class="badge badge--info">{{ trainer_schedule_stats.slots_total|default:0 }} слотов</span></div>
+        <div class="timeline">
+            {% if schedule_days %}
+                {% for day in schedule_days %}
+                    <section class="trainer-day">
+                        <div class="trainer-day__head">
+                            <div>
+                                <strong>{{ day.date|date:"d.m.Y" }}</strong>
+                                <p>{{ day.weekday|title }}</p>
+                            </div>
+                            <span class="badge badge--neutral">{{ day.slots|length }} занятий</span>
+                        </div>
+                        <div class="trainer-slot-list">
+                            {% for slot in day.slots %}
+                                <article class="trainer-slot-card">
+                                    <div class="trainer-slot-card__top">
+                                        <div>
+                                            <strong>{{ slot.local_starts_at|date:"H:i" }} - {{ slot.local_ends_at|date:"H:i" }}</strong>
+                                            <h4>{{ slot.title }}</h4>
+                                        </div>
+                                        <span class="badge {{ slot.badge_class }}">{{ slot.status }}</span>
+                                    </div>
+                                    <div class="trainer-slot-meta">
+                                        <span>Зал: {{ slot.room.name }}</span>
+                                        <span>Филиал: {{ slot.branch.name }}</span>
+                                        <span>Записано: {{ slot.booking_count }}</span>
+                                    </div>
+                                    <div class="trainer-slot-actions">
+                                        <a class="btn btn--secondary" href="/trainer/groups">Списки групп</a>
+                                        <a class="btn btn--secondary" href="/trainer/attendances">Отметить посещение</a>
+                                    </div>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
                 {% endfor %}
             {% else %}
-                <div class="week-grid__time">—</div><div class="week-grid__slot">Нет данных</div>
+                <div class="timeline__item"><strong>Нет занятий</strong><p>На ближайшие 7 дней для тренера пока не создано слотов.</p></div>
             {% endif %}
         </div>
     </article>
-    <article class="card timeline-card">
-        <div class="section-head"><h3>Фокус дня</h3><button class="btn btn--secondary" type="button">План дня</button></div>
-        <div class="timeline">
+    <article class="card">
+        <div class="section-head"><h3>Задачи по клиентам</h3><span class="badge badge--info">POST</span></div>
+        <p class="mini-label">Этот блок не меняет расписание. Он нужен для заметок и напоминаний по клиентам, с которыми тренер уже работает.</p>
+        <form class="form-grid" method="post" action="/trainer/schedule/task">
+            {% csrf_token %}
+            <label><span>Клиент</span>
+                <select name="client" required>
+                    <option value="">Выберите клиента</option>
+                    {% for client in trainer_task_clients %}
+                        <option value="{{ client.id }}">{{ client.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Задача</span><input name="title" placeholder="Напомнить про технику" required></label>
+            <label><span>Срок</span><input name="due_at" type="datetime-local" value="{{ trainer_task_form.initial.due_at|date:'Y-m-d\\TH:i' }}" required></label>
+            <label class="form-grid__wide"><span>Описание</span><textarea name="description" placeholder="Что нужно проверить или обсудить на тренировке"></textarea></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Сохранить задачу</button>
+            </div>
+        </form>
+        <div class="timeline" style="margin-top: 18px;">
             {% if trainer_focus_tasks %}
                 {% for task in trainer_focus_tasks %}
-                    <div class="timeline__item"><strong>{{ task.title }}</strong><p>{{ task.description|default:"—" }}</p></div>
+                    <div class="timeline__item">
+                        <div class="trainer-task-card__head">
+                            <strong>{{ task.title }}</strong>
+                            <span class="badge {{ task.badge_class }}">{{ task.status }}</span>
+                        </div>
+                        <p><strong>Клиент:</strong> {% if task.client %}{{ task.client.full_name }}{% else %}не указан{% endif %}</p>
+                        <p><strong>Срок:</strong> {% if task.local_due_at %}{{ task.local_due_at|date:"d.m.Y H:i" }}{% else %}не задан{% endif %}</p>
+                        <p>{{ task.description|default:"—" }}</p>
+                    </div>
                 {% endfor %}
             {% else %}
-                <div class="timeline__item"><strong>Нет данных</strong><p>Задачи для тренера не найдены.</p></div>
+                <div class="timeline__item"><strong>Нет данных</strong><p>Для тренера пока не создано задач по клиентам.</p></div>
             {% endif %}
         </div>
     </article>

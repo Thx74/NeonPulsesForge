@@ -2,20 +2,20 @@
 {% block content %}
 <section class="grid grid--3cols">
     <article class="card membership-highlight">
-        <p class="mini-label">Current plan</p>
+        <p class="mini-label">Текущий план</p>
         <h1>{% if current_membership and current_membership.plan %}{{ current_membership.plan.name }}{% else %}—{% endif %}</h1>
         <p>{% if current_membership and current_membership.plan %}{{ current_membership.plan.description }}{% else %}Нет активного плана.{% endif %}</p>
         <div class="hero__chips">
             <span class="badge badge--success">{% if current_membership %}{{ current_membership.status }}{% else %}—{% endif %}</span>
-            <span class="badge badge--info">Автопродление {% if current_membership and current_membership.auto_renew %}on{% else %}off{% endif %}</span>
+            <span class="badge badge--info">Автопродление {% if current_membership and current_membership.auto_renew %}включено{% else %}выключено{% endif %}</span>
         </div>
     </article>
     <article class="card kpi-card"><span>Дата окончания</span><strong>{% if current_membership %}{{ current_membership.ends_on|date:"d.m.Y" }}{% else %}—{% endif %}</strong><small>{% if current_membership %}{{ current_membership.starts_on|date:"d.m.Y" }} — {{ current_membership.ends_on|date:"d.m.Y" }}{% else %}Нет данных{% endif %}</small></article>
-    <article class="card kpi-card"><span>Баланс визитов</span><strong>{% if current_membership %}{{ current_membership.visits_used }} / {{ current_membership.visits_total|default:"∞" }}{% else %}—{% endif %}</strong><small>{% if current_membership and current_membership.visits_total == 0 %}Unlimited{% else %}По абонементу{% endif %}</small></article>
+    <article class="card kpi-card"><span>Баланс визитов</span><strong>{% if current_membership %}{{ current_membership.visits_used }} / {{ current_membership.visits_total|default:"∞" }}{% else %}—{% endif %}</strong><small>{% if current_membership and current_membership.visits_total == 0 %}Без лимита{% else %}По абонементу{% endif %}</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card table-card">
-        <div class="section-head"><h3>История абонементов</h3><button class="btn btn--primary" type="button">Продлить</button></div>
+        <div class="section-head"><h3>История абонементов</h3><span class="badge badge--info">{{ memberships|length }} записей</span></div>
         <table>
             <thead><tr><th>План</th><th>Период</th><th>Статус</th><th>Сумма</th></tr></thead>
             <tbody>
@@ -35,21 +35,35 @@
         </table>
     </article>
     <article class="card">
-        <div class="section-head"><h3>Оплата и продление</h3><span class="badge badge--info">payments</span></div>
-        <form class="form-grid">
+        <div class="section-head"><h3>Оплата и продление</h3><span class="badge badge--info">POST</span></div>
+        <form class="form-grid" method="post" action="/client/memberships/renew">
+            {% csrf_token %}
             <label><span>Новый план</span>
-                <select>
+                <select name="plan" required>
                     {% for plan in plans %}
                         <option value="{{ plan.id }}">{{ plan.name }}</option>
                     {% empty %}
-                        <option>Нет данных</option>
+                        <option value="">Нет данных</option>
                     {% endfor %}
                 </select>
             </label>
-            <label><span>Дата старта</span><input type="date" value="{{ today|default:'' }}"></label>
-            <label><span>Промокод</span><input placeholder="SPRINGPULSE"></label>
-            <label><span>Способ оплаты</span><select><option>Карта</option><option>СБП</option></select></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>Демонстрационная форма без отправки.</textarea></label>
+            <label><span>Дата старта</span><input name="starts_on" type="date" value="{{ renewal_defaults.starts_on }}" required></label>
+            <label><span>Сумма</span><input name="amount" type="number" step="0.01" min="0" value="{{ renewal_defaults.amount }}" placeholder="0.00"></label>
+            <label><span>Способ оплаты</span>
+                <select name="method_ref" required>
+                    {% for method in payment_methods %}
+                        <option value="{{ method.id }}">{{ method.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="form-grid__wide" style="display:flex; align-items:center; gap:10px;">
+                <input name="auto_renew" type="checkbox" style="width:auto; accent-color: var(--accent-cyan);">
+                <span>Включить автопродление</span>
+            </label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea name="comment" placeholder="Комментарий к продлению"></textarea></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Продлить абонемент</button>
+            </div>
         </form>
     </article>
 </section>

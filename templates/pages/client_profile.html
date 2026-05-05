@@ -3,12 +3,18 @@
 <section class="grid grid--hero-split">
     <article class="card profile-card">
         <div class="profile-card__head">
-            <div class="avatar-ring">AK</div>
+            <div class="avatar-ring">
+                {% if current_client and current_client.photo %}
+                    <img src="{{ current_client.photo.url }}" alt="{{ current_client.full_name }}" class="avatar-ring__image">
+                {% else %}
+                    CL
+                {% endif %}
+            </div>
             <div>
                 <h1>{% if current_client %}{{ current_client.full_name }}{% else %}—{% endif %}</h1>
                 <p>
                     {% if current_client and current_client.joined_on %}Участник клуба с {{ current_client.joined_on|date:"F Y" }} · {% endif %}
-                    {% if current_client and current_client.branch %}branch {{ current_client.branch.name }}{% endif %}
+                    {% if current_client and current_client.branch %}филиал {{ current_client.branch.name }}{% endif %}
                 </p>
             </div>
             <span class="badge badge--success">{% if current_client %}{{ current_client.status }}{% else %}—{% endif %}</span>
@@ -21,21 +27,43 @@
     </article>
     <article class="card glass">
         <p class="mini-label">Персональные подсказки</p>
-        <h3>Лайфстайл и активность</h3>
-        <ul class="feature-list">
-            {% if ml_results %}
+        <h3>Риск оттока и объяснение модели</h3>
+        {% if latest_churn_result %}
+            <div class="stats-inline">
+                <div><span>Risk score</span><strong>{% if latest_churn_result.churn_score_percent is not None %}{{ latest_churn_result.churn_score_percent }}%{% else %}—{% endif %}</strong></div>
+                <div><span>Risk band</span><strong>{{ latest_churn_result.risk_band_label|default:"unknown" }}</strong></div>
+                <div><span>Модель</span><strong>{{ latest_churn_result.model.name }} {{ latest_churn_result.model.version }}</strong></div>
+            </div>
+            <ul class="feature-list">
+                {% if latest_churn_result.top_factors %}
+                    {% for factor in latest_churn_result.top_factors %}
+                        <li>
+                            <strong>{{ factor.feature_label|default:factor.feature }}</strong>
+                            {% if factor.value_label %}· текущее значение: {{ factor.value_label }}{% endif %}
+                            <br>
+                            {{ factor.impact_label }} {{ factor.strength_label }} (вклад {{ factor.contribution_display }})
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li>Для текущего прогноза пока нет объясняющих факторов.</li>
+                {% endif %}
+            </ul>
+        {% elif ml_results %}
+            <ul class="feature-list">
                 {% for result in ml_results|slice:":3" %}
                     <li>
                         {{ result.model.task_type }}:
-                        {% if result.churn_score %}churn={{ result.churn_score }}{% endif %}
-                        {% if result.segment_label %}segment={{ result.segment_label }}{% endif %}
-                        {% if result.recommendation_plan %}recommend={{ result.recommendation_plan.name }}{% endif %}
+                        {% if result.churn_score %} churn={{ result.churn_score }}{% endif %}
+                        {% if result.segment_label %} segment={{ result.segment_label }}{% endif %}
+                        {% if result.recommendation_plan %} plan={{ result.recommendation_plan.name }}{% endif %}
                     </li>
                 {% endfor %}
-            {% else %}
-                <li>Нет ML-данных для клиента.</li>
-            {% endif %}
-        </ul>
+            </ul>
+        {% else %}
+            <ul class="feature-list">
+                <li>Для клиента пока нет ML-подсказок.</li>
+            </ul>
+        {% endif %}
     </article>
 </section>
 <section class="grid grid--4cols">
@@ -46,13 +74,18 @@
 </section>
 <section class="grid grid--2cols">
     <article class="card">
-        <div class="section-head"><h3>Контактные данные</h3><button class="btn btn--secondary" type="button">Редактировать</button></div>
-        <form class="form-grid">
-            <label><span>Полное имя</span><input value="{% if current_client %}{{ current_client.full_name }}{% endif %}"></label>
-            <label><span>Телефон</span><input value="{% if current_client %}{{ current_client.phone }}{% endif %}"></label>
-            <label><span>Email</span><input value="{% if current_client %}{{ current_client.email }}{% endif %}"></label>
-            <label><span>Предпочтительный клуб</span><input value="{% if current_client and current_client.branch %}{{ current_client.branch.name }}{% endif %}"></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>{% if current_client %}{{ current_client.notes }}{% endif %}</textarea></label>
+        <div class="section-head"><h3>Контактные данные</h3><span class="badge badge--info">POST</span></div>
+        <form class="form-grid" method="post" action="/client/profile/save" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label><span>Полное имя</span><input name="full_name" value="{{ current_client.full_name|default:'' }}" required></label>
+            <label><span>Телефон</span><input name="phone" value="{{ current_client.phone|default:'' }}"></label>
+            <label><span>Email</span><input name="email" type="email" value="{{ current_client.email|default:'' }}"></label>
+            <label><span>Предпочтительный клуб</span><input value="{% if current_client and current_client.branch %}{{ current_client.branch.name }}{% endif %}" readonly></label>
+            <label class="form-grid__wide"><span>Фото профиля</span><input name="photo" type="file" accept="image/*"></label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea name="notes">{{ current_client.notes|default:'' }}</textarea></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Сохранить профиль</button>
+            </div>
         </form>
     </article>
     <article class="card table-card">

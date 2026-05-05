@@ -46,6 +46,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'pulseforge.wsgi.application'
 
+AUTH_USER_MODEL = 'crm.User'
+LOGIN_URL = '/auth/login'
+LOGIN_REDIRECT_URL = '/demo'
+LOGOUT_REDIRECT_URL = '/'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',

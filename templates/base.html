@@ -16,7 +16,24 @@
     <div class="app-main">
         {% include 'partials/topbar.html' %}
         <main class="content-area">
+            {% if messages %}
+            <section class="grid" style="gap: 12px; margin-bottom: 12px;">
+                {% for message in messages %}
+                <div class="card" style="padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(94, 234, 212, .2);">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </section>
+            {% endif %}
             <div class="db-hint">Связанные таблицы БД: <span>{{ db_tables }}</span></div>
+            {% if db_error %}
+            <section class="card">
+                <h3>База данных не инициализирована</h3>
+                <p>Текущая страница открылась без данных, потому что таблицы SQLite еще не созданы или повреждены.</p>
+                <p>Выполните `python manage.py migrate`, затем при необходимости `python manage.py seed_demo`.</p>
+                <p><small>Текст ошибки: {{ db_error }}</small></p>
+            </section>
+            {% endif %}
             {% block content %}{% endblock %}
         </main>
     </div>

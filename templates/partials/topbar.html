@@ -5,11 +5,11 @@
         <h2>{{ title }}</h2>
     </div>
     <div class="topbar__actions">
-        <div class="search-field">
-            <span>⌕</span>
-            <input type="search" placeholder="Поиск по клиентам, слотам, платежам">
-        </div>
-        <button class="btn btn--secondary" type="button">Экспорт</button>
-        <button class="btn btn--primary" type="button" data-toast="Новая задача добавлена в поток">Быстрое действие</button>
+        {% if request.user.is_authenticated %}
+            <span class="badge badge--neutral">
+                {% if request.user.branch %}{{ request.user.branch.name }}{% else %}Без филиала{% endif %}
+            </span>
+            <span class="badge badge--info">{{ request.user.email }}</span>
+        {% endif %}
     </div>
 </header>

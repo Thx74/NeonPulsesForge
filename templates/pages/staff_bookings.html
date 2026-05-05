@@ -2,7 +2,12 @@
 {% block content %}
 <section class="grid grid--2cols">
     <article class="card table-card">
-        <div class="section-head"><h3>Записи на сегодня</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Класс, клиент, статус"></div></div>
+        <div class="section-head">
+            <h3>Записи на сегодня</h3>
+            <form method="get" action="/staff/bookings" class="search-field search-field--compact">
+                <span>⌕</span><input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Класс, клиент, статус">
+            </form>
+        </div>
         <table>
             <thead><tr><th>Клиент</th><th>Слот</th><th>Membership</th><th>Статус</th></tr></thead>
             <tbody>
@@ -22,21 +27,42 @@
         </table>
     </article>
     <article class="card">
-        <div class="section-head"><h3>Записать клиента</h3><button class="btn btn--secondary" type="button">Автопоиск</button></div>
-        <form class="form-grid">
-            <label><span>Клиент</span><input placeholder="Введите имя"></label>
-            <label><span>Слот</span><input placeholder="24.03 18:30 · HIIT Pulse"></label>
-            <label><span>Абонемент</span>
-                <select>
-                    {% for plan in plans %}
-                        <option value="{{ plan.id }}">{{ plan.name }}</option>
-                    {% empty %}
-                        <option>Нет данных</option>
+        <div class="section-head"><h3>Записать клиента</h3><span class="badge badge--info">bookings</span></div>
+        <form class="form-grid" method="post" action="/staff/bookings/save">
+            {% csrf_token %}
+            <label><span>Клиент</span>
+                <select name="client" required>
+                    {% for client in booking_clients %}
+                    <option value="{{ client.id }}">{{ client.full_name }}</option>
                     {% endfor %}
                 </select>
             </label>
-            <label><span>Комментарий</span><input placeholder="Особые пожелания"></label>
-            <label class="form-grid__wide"><span>Статус</span><select><option>booked</option><option>waitlist</option><option>canceled</option></select></label>
+            <label><span>Слот</span>
+                <select name="slot" required>
+                    {% for slot in booking_slots %}
+                    <option value="{{ slot.id }}">{{ slot.starts_at|date:"d.m H:i" }} · {{ slot.title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Абонемент</span>
+                <select name="membership">
+                    <option value="">Без абонемента</option>
+                    {% for membership in booking_memberships %}
+                    <option value="{{ membership.id }}">{{ membership.client.full_name }} · {{ membership.plan.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Комментарий</span><input name="notes" placeholder="Особые пожелания"></label>
+            <label class="form-grid__wide"><span>Статус</span>
+                <select name="status_ref" required>
+                    {% for status in booking_statuses %}
+                    <option value="{{ status.id }}">{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Создать бронирование</button>
+            </div>
         </form>
     </article>
 </section>

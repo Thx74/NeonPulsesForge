@@ -1,31 +1,59 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--4cols">
-    <article class="card kpi-card"><span>Активные абонементы</span><strong>{{ kpis.active_memberships }}</strong><small>ORM</small></article>
-    <article class="card kpi-card"><span>Записей на сегодня</span><strong>{{ kpis.bookings_today }}</strong><small>ORM</small></article>
-    <article class="card kpi-card"><span>Посещений сегодня</span><strong>{{ kpis.attendances_today }}</strong><small>ORM</small></article>
-    <article class="card kpi-card"><span>Платежей за неделю</span><strong>₽ {{ kpis.payments_7d_amount }}</strong><small>ORM</small></article>
+    <article class="card kpi-card"><span>Активные абонементы</span><strong>{{ kpis.active_memberships }}</strong><small>По расчету системы</small></article>
+    <article class="card kpi-card"><span>Записей на сегодня</span><strong>{{ kpis.bookings_today }}</strong><small>Текущий день</small></article>
+    <article class="card kpi-card"><span>Посещений сегодня</span><strong>{{ kpis.attendances_today }}</strong><small>Текущий день</small></article>
+    <article class="card kpi-card"><span>Платежей за неделю</span><strong>₽ {{ kpis.payments_7d_amount }}</strong><small>Последние 7 дней</small></article>
 </section>
 <section class="grid grid--hero-split">
     <article class="card chart-card">
-        <div class="section-head"><h3>Revenue flow</h3><div class="tabs"><button class="tab is-active">7d</button><button class="tab">30d</button></div></div>
+        <div class="section-head"><h3>Динамика выручки</h3><span class="badge badge--info">7 дней</span></div>
         <svg viewBox="0 0 420 220" class="chart-svg" role="img" aria-label="График выручки">
-            <defs><linearGradient id="revenueLine" x1="0" x2="1"><stop offset="0%" stop-color="#E10600"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs>
-            <path d="M20 180 C80 160,110 90,170 120 S270 170,320 100 S390 40,400 60" fill="none" stroke="url(#revenueLine)" stroke-width="6" stroke-linecap="round"/>
-            <g fill="#9FB0D0" font-size="12"><text x="18" y="205">Mon</text><text x="120" y="205">Wed</text><text x="220" y="205">Fri</text><text x="340" y="205">Sun</text></g>
+            <defs>
+                <linearGradient id="revenueLine" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#E10600"/>
+                    <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+                <linearGradient id="revenueArea" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#E10600" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#E10600" stop-opacity="0.02"/>
+                </linearGradient>
+            </defs>
+            <line x1="24" y1="172" x2="396" y2="172" stroke="#D7DFEE" stroke-width="1"/>
+            {% if revenue_chart.area_path %}
+                <path d="{{ revenue_chart.area_path }}" fill="url(#revenueArea)"/>
+                <path d="{{ revenue_chart.line_path }}" fill="none" stroke="url(#revenueLine)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                {% for point in revenue_chart.points %}
+                    <circle cx="{{ point.x }}" cy="{{ point.y }}" r="4.5" fill="#ffffff" stroke="#E10600" stroke-width="3">
+                        <title>{{ point.tooltip }}</title>
+                    </circle>
+                {% endfor %}
+            {% endif %}
+            <g fill="#9FB0D0" font-size="12">
+                {% for point in revenue_chart.points %}
+                    <text x="{{ point.x|floatformat:0 }}" y="205" text-anchor="middle">{{ point.label }}</text>
+                {% endfor %}
+            </g>
         </svg>
+        <div class="section-head" style="margin-top: 0.75rem;">
+            <span>Итого за 7 дней: <strong>₽ {{ revenue_chart.total_amount }}</strong></span>
+            <span class="badge badge--neutral">
+                Пик: {{ revenue_chart.peak_label|default:"—" }} · ₽ {{ revenue_chart.peak_value }}
+            </span>
+        </div>
     </article>
     <article class="card chart-card">
-        <div class="section-head"><h3>Сегменты нагрузки</h3><span class="badge badge--info">SVG mock</span></div>
+        <div class="section-head"><h3>Сегменты нагрузки</h3><span class="badge badge--neutral">UI-обзор</span></div>
         <div class="radial-wrap">
-            <div class="radial radial--cyan"><span>72%</span><small>Peak</small></div>
+            <div class="radial radial--cyan"><span>72%</span><small>Пик</small></div>
             <div class="radial radial--pink"><span>18%</span><small>PT</small></div>
             <div class="radial radial--lime"><span>10%</span><small>Open gym</small></div>
         </div>
     </article>
 </section>
 <section class="card table-card">
-    <div class="section-head"><h3>Ключевые точки внимания</h3><button class="btn btn--secondary" type="button">Сформировать отчёт</button></div>
+    <div class="section-head"><h3>Ключевые точки внимания</h3><a class="btn btn--secondary" href="{{ kpi_export_url }}">Экспорт CSV</a></div>
     <table>
         <thead><tr><th>Метрика</th><th>Значение</th><th>Тренд</th><th>Комментарий</th></tr></thead>
         <tbody>
@@ -40,6 +68,26 @@
                 {% endfor %}
             {% else %}
                 <tr><td colspan="4">Нет данных</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</section>
+<section class="card table-card">
+    <div class="section-head"><h3>Топ клиентов с высоким риском</h3><span class="badge badge--neutral">{{ high_churn_clients|length }} клиентов</span></div>
+    <table>
+        <thead><tr><th>Клиент</th><th>Risk score</th><th>Risk band</th><th>Топ фактор</th></tr></thead>
+        <tbody>
+            {% if high_churn_clients %}
+                {% for result in high_churn_clients %}
+                    <tr>
+                        <td>{{ result.client.full_name }}</td>
+                        <td>{{ result.churn_score }}</td>
+                        <td><span class="badge badge--neutral">{{ result.risk_band|default:"high" }}</span></td>
+                        <td>{% if result.top_factors %}{{ result.top_factors.0.feature_label|default:result.top_factors.0.feature }}{% else %}—{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="4">Пока нет рассчитанных клиентов высокого риска.</td></tr>
             {% endif %}
         </tbody>
     </table>

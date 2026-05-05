@@ -2,25 +2,41 @@
 {% block content %}
 <section class="grid grid--2cols">
     <article class="card">
-        <div class="section-head"><h3>Фильтры отчёта</h3><button class="btn btn--primary" type="button">Применить</button></div>
-        <form class="form-grid">
-            <label><span>Филиал</span><select><option>Все филиалы</option><option>Downtown</option></select></label>
-            <label><span>Период</span><input type="month" value="2026-03"></label>
-            <label><span>Срез</span><select><option>Выручка</option><option>Посещаемость</option><option>Продления</option></select></label>
-            <label><span>Группировка</span><select><option>По дням</option><option>По неделям</option></select></label>
+        <div class="section-head"><h3>Фильтры отчёта</h3><span class="badge badge--info">GET</span></div>
+        <form class="form-grid" method="get" action="/manager/reports">
+            <label><span>Филиал</span>
+                <select name="branch_id">
+                    <option value="">Все филиалы</option>
+                    {% for branch in branches %}
+                    <option value="{{ branch.id }}" {% if selected_branch and selected_branch.id == branch.id %}selected{% endif %}>{{ branch.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Месяц</span><input name="month" type="month" value="{{ report_month }}"></label>
+            <label><span>Поиск</span><input name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="Клиент, комментарий, период"></label>
+            <label><span>Группировка</span>
+                <select name="group_by">
+                    <option value="day" {% if report_group_by == "day" %}selected{% endif %}>По дням</option>
+                    <option value="week" {% if report_group_by == "week" %}selected{% endif %}>По неделям</option>
+                    <option value="month" {% if report_group_by == "month" %}selected{% endif %}>По месяцам</option>
+                </select>
+            </label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Применить</button>
+            </div>
         </form>
     </article>
-    <article class="card kpi-card"><span>Экспорт</span><strong>XLSX / CSV</strong><small>Макет для будущей серверной генерации</small></article>
+    <article class="card kpi-card"><span>Экспорт</span><strong>CSV</strong><small><a href="{{ report_export_url }}?month={{ report_month }}{% if selected_branch %}&branch_id={{ selected_branch.id }}{% endif %}&group_by={{ report_group_by }}{% if request.GET.q %}&q={{ request.GET.q|urlencode }}{% endif %}">Скачать текущую выборку</a></small></article>
 </section>
 <section class="card table-card">
-    <div class="section-head"><h3>Таблица отчётов</h3><div class="search-field search-field--compact"><span>⌕</span><input type="search" placeholder="Фильтр строк"></div></div>
+    <div class="section-head"><h3>Таблица отчётов</h3><span class="badge badge--neutral">{{ report_rows|length }} строк</span></div>
     <table>
-        <thead><tr><th>Дата</th><th>Платежи</th><th>Абонементы</th><th>Посещения</th><th>Bookings</th></tr></thead>
+        <thead><tr><th>Период</th><th>Платежи</th><th>Абонементы</th><th>Посещения</th><th>Бронирования</th></tr></thead>
         <tbody>
             {% if report_rows %}
                 {% for row in report_rows %}
                     <tr>
-                        <td>{{ row.day|date:"d.m" }}</td>
+                        <td>{{ row.label }}</td>
                         <td>₽ {{ row.payments_amount }}</td>
                         <td>{{ row.memberships_count }}</td>
                         <td>{{ row.attendances_count }}</td>

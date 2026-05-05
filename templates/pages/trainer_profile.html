@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid grid--hero-split">
+    <article class="card profile-card">
+        <div class="profile-card__head">
+            <div class="avatar-ring">
+                {% if current_trainer and current_trainer.photo %}
+                    <img src="{{ current_trainer.photo.url }}" alt="{{ current_trainer.full_name }}" class="avatar-ring__image">
+                {% else %}
+                    TR
+                {% endif %}
+            </div>
+            <div>
+                <h1>{% if current_trainer %}{{ current_trainer.full_name }}{% else %}—{% endif %}</h1>
+                <p>
+                    {% if current_trainer and current_trainer.branch %}филиал {{ current_trainer.branch.name }}{% else %}тренер клуба{% endif %}
+                </p>
+            </div>
+            <span class="badge badge--success">trainer</span>
+        </div>
+        <div class="stats-inline">
+            <div><span>Телефон</span><strong>{% if current_trainer %}{{ current_trainer.phone }}{% else %}—{% endif %}</strong></div>
+            <div><span>Email</span><strong>{% if current_trainer %}{{ current_trainer.email }}{% else %}—{% endif %}</strong></div>
+            <div><span>Профиль</span><strong>Личный кабинет</strong></div>
+        </div>
+    </article>
+    <article class="card">
+        <div class="section-head"><h3>Контактные данные</h3><span class="badge badge--info">POST</span></div>
+        <form class="form-grid" method="post" action="/trainer/profile/save" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label><span>Полное имя</span><input name="full_name" value="{{ current_trainer.full_name|default:'' }}" required></label>
+            <label><span>Телефон</span><input name="phone" value="{{ current_trainer.phone|default:'' }}"></label>
+            <label><span>Email</span><input name="email" type="email" value="{{ current_trainer.email|default:'' }}" required></label>
+            <label><span>Филиал</span><input value="{% if current_trainer and current_trainer.branch %}{{ current_trainer.branch.name }}{% endif %}" readonly></label>
+            <label class="form-grid__wide"><span>Фото профиля</span><input name="photo" type="file" accept="image/*"></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Сохранить профиль</button>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}

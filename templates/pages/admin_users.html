@@ -2,7 +2,7 @@
 {% block content %}
 <section class="grid grid--2cols">
     <article class="card table-card">
-        <div class="section-head"><h3>Пользователи и роли</h3><button class="btn btn--secondary" type="button">Импорт</button></div>
+        <div class="section-head"><h3>Пользователи и роли</h3><span class="badge badge--info">users</span></div>
         <table>
             <thead><tr><th>User</th><th>Role</th><th>Unit</th><th>Status</th></tr></thead>
             <tbody>
@@ -28,13 +28,33 @@
         </table>
     </article>
     <article class="card">
-        <div class="section-head"><h3>Создать пользователя</h3><button class="btn btn--primary" type="button">Пригласить</button></div>
-        <form class="form-grid">
-            <label><span>Имя</span><input placeholder="Новый сотрудник"></label>
-            <label><span>Email</span><input placeholder="name@pulseforge.club"></label>
-            <label><span>Роль</span><select><option>staff</option><option>trainer</option><option>manager</option><option>admin</option></select></label>
-            <label><span>Подразделение</span><input placeholder="Downtown"></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>Демо-форма для будущего user provisioning.</textarea></label>
+        <div class="section-head"><h3>Создать пользователя</h3><span class="badge badge--info">user provisioning</span></div>
+        <form class="form-grid" method="post" action="/admin/users/save">
+            {% csrf_token %}
+            <label><span>Имя</span><input name="full_name" placeholder="Новый сотрудник" required></label>
+            <label><span>Email</span><input name="email" type="email" placeholder="name@pulseforge.club" required></label>
+            <label><span>Телефон</span><input name="phone" placeholder="+7 900 000-00-00"></label>
+            <label><span>Роль</span>
+                <select name="role" required>
+                    {% for role in roles %}
+                    <option value="{{ role.id }}">{{ role.key }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Подразделение</span>
+                <select name="branch" required>
+                    {% for branch in branches %}
+                    <option value="{{ branch.id }}">{{ branch.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Пароль</span><input name="password" type="password" placeholder="Минимум 8 символов" required></label>
+            <label class="form-grid__wide" style="display:flex; align-items:center; gap:10px;">
+                <input name="is_active" type="checkbox" checked style="width:auto; accent-color: var(--accent-cyan);"><span>Активный пользователь</span>
+            </label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Создать пользователя</button>
+            </div>
         </form>
     </article>
 </section>

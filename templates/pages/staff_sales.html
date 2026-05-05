@@ -1,33 +1,50 @@
 {% extends 'base.html' %}
 {% block content %}
 <section class="grid grid--3cols">
-    <article class="card membership-highlight"><p class="mini-label">Sales cockpit</p><h1>Продажи и продления</h1><p>Фокус на high-intent клиентах, ожидающих оплату и renewal window.</p></article>
+    <article class="card membership-highlight"><p class="mini-label">Отдел продаж</p><h1>Продажи и продления</h1><p>Оформление абонемента теперь делает реальную запись в memberships и payments.</p></article>
     <article class="card kpi-card"><span>Выручка за смену</span><strong>₽ {{ sales_summary.shift_revenue }}</strong><small>{{ sales_summary.shift_transactions }} транзакций</small></article>
-    <article class="card kpi-card"><span>Продлений сегодня</span><strong>{{ sales_summary.renewals_today }}</strong><small>Демо-метрика</small></article>
+    <article class="card kpi-card"><span>Продлений сегодня</span><strong>{{ sales_summary.renewals_today }}</strong><small>Факт по системе</small></article>
 </section>
 <section class="grid grid--2cols">
     <article class="card">
-        <div class="section-head"><h3>Продать абонемент</h3><span class="badge badge--success">memberships</span></div>
-        <form class="form-grid">
-            <label><span>Клиент</span><input placeholder="Мария Нейман"></label>
-            <label><span>План</span>
-                <select>
-                    {% for plan in plans %}
-                        <option value="{{ plan.id }}">{{ plan.name }}</option>
-                    {% empty %}
-                        <option>Нет данных</option>
+        <div class="section-head"><h3>Продать абонемент</h3><span class="badge badge--info">POST</span></div>
+        <form class="form-grid" method="post" action="/staff/sales/save">
+            {% csrf_token %}
+            <label><span>Клиент</span>
+                <select name="client" required>
+                    {% for client in sales_clients %}
+                        <option value="{{ client.id }}">{{ client.full_name }} · {{ client.branch.name }}</option>
                     {% endfor %}
                 </select>
             </label>
-            <label><span>Стоимость</span><input value=""></label>
-            <label><span>Способ оплаты</span><select><option>Карта</option><option>СБП</option><option>Наличные</option></select></label>
-            <label><span>Дата старта</span><input type="date" value=""></label>
-            <label><span>Срок</span><select><option>30 дней</option><option>90 дней</option></select></label>
-            <label class="form-grid__wide"><span>Комментарий</span><textarea>Добавить бонус: 1 гостевой визит.</textarea></label>
+            <label><span>План</span>
+                <select name="plan" required>
+                    {% for plan in plans %}
+                        <option value="{{ plan.id }}">{{ plan.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Стоимость</span><input name="amount" type="number" step="0.01" min="0" placeholder="0.00"></label>
+            <label><span>Способ оплаты</span>
+                <select name="method_ref" required>
+                    {% for method in payment_methods %}
+                        <option value="{{ method.id }}">{{ method.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label><span>Дата старта</span><input name="starts_on" type="date" value="{{ sale_form_defaults.starts_on }}" required></label>
+            <label class="form-grid__wide" style="display:flex; align-items:center; gap:10px;">
+                <input name="auto_renew" type="checkbox" style="width:auto; accent-color: var(--accent-cyan);">
+                <span>Включить автопродление</span>
+            </label>
+            <label class="form-grid__wide"><span>Комментарий</span><textarea name="comment" placeholder="Комментарий к продаже"></textarea></label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--primary" type="submit">Оформить продажу</button>
+            </div>
         </form>
     </article>
     <article class="card table-card">
-        <div class="section-head"><h3>Воронка оплат</h3><button class="btn btn--secondary" type="button">Обновить</button></div>
+        <div class="section-head"><h3>Воронка оплат</h3><span class="badge badge--info">live data</span></div>
         <table>
             <thead><tr><th>Клиент</th><th>План</th><th>Сумма</th><th>Статус</th></tr></thead>
             <tbody>

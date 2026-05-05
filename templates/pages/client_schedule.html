@@ -2,7 +2,7 @@
 {% block content %}
 <section class="grid grid--hero-split">
     <article class="card schedule-board">
-        <div class="section-head"><h3>Неделя · 23–29 марта</h3><div class="tabs"><button class="tab is-active">Неделя</button><button class="tab">День</button></div></div>
+        <div class="section-head"><h3>Неделя · {{ schedule_window_label }}</h3><span class="badge badge--info">{{ schedule_slots|length }} слотов</span></div>
         <div class="week-grid">
             {% if schedule_slots %}
                 {% for slot in schedule_slots|slice:":15" %}
@@ -18,7 +18,21 @@
         </div>
     </article>
     <article class="card table-card">
-        <div class="section-head"><h3>Ближайшие слоты</h3><button class="btn btn--secondary" type="button">Фильтры</button></div>
+        <div class="section-head"><h3>Ближайшие слоты</h3><span class="badge badge--info">GET-фильтры</span></div>
+        <form class="form-grid" method="get" action="/client/schedule" style="margin-bottom: 16px;">
+            <label><span>Поиск</span><input name="q" type="search" value="{{ request.GET.q|default:'' }}" placeholder="Тренер, зал, слот"></label>
+            <label><span>Статус</span>
+                <select name="status">
+                    <option value="">Все</option>
+                    {% for status in slot_statuses %}
+                    <option value="{{ status.code }}" {% if request.GET.status == status.code %}selected{% endif %}>{{ status.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <div class="form-grid__wide" style="display:flex; justify-content:flex-end;">
+                <button class="btn btn--secondary" type="submit">Фильтровать</button>
+            </div>
+        </form>
         <table>
             <thead><tr><th>Слот</th><th>Тренер</th><th>Зал</th><th>Статус</th></tr></thead>
             <tbody>
@@ -30,7 +44,7 @@
                             <td>{{ slot.room.name }}</td>
                             <td>
                                 {% if slot.id in booked_slot_ids %}
-                                    <span class="badge badge--success">booked</span>
+                                    <span class="badge badge--success">Забронирован</span>
                                 {% else %}
                                     <span class="badge badge--neutral">{{ slot.status }}</span>
                                 {% endif %}

@@ -21,9 +21,9 @@
         </div>
     </article>
     <article class="card table-card">
-        <div class="section-head"><h3>Списания пакета</h3><button class="btn btn--secondary" type="button">Скачать выписку</button></div>
+        <div class="section-head"><h3>Списания пакета</h3><a class="btn btn--secondary" href="{{ attendance_export_url }}">Скачать CSV</a></div>
         <table>
-            <thead><tr><th>Дата</th><th>Класс</th><th>Membership</th><th>Статус</th></tr></thead>
+            <thead><tr><th>Дата</th><th>Класс</th><th>Абонемент</th><th>Статус</th></tr></thead>
             <tbody>
                 {% if attendances %}
                     {% for attendance in attendances %}
