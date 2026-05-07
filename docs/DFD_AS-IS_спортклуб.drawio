@@ -1,0 +1,455 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6" pages="2">
+  <diagram id="DFD_CTX_ASIS" name="DFD Context AS-IS">
+    <mxGraphModel dx="2066" dy="1201" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CTX_P0" parent="1" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;fontStyle=1;" value="0&lt;br&gt;Организация продажи, обслуживание&lt;br&gt;и учет занятий спортивного клуба&lt;br&gt;(AS-IS)" vertex="1">
+          <mxGeometry height="190" width="620" x="900" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_CLIENT" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Клиент" vertex="1">
+          <mxGeometry height="120" width="260" x="310" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_STAFF" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Администратор / менеджер" vertex="1">
+          <mxGeometry height="120" width="360" x="520" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_TRAINER" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Тренер" vertex="1">
+          <mxGeometry height="120" width="260" x="540" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_PAY" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Платежный сервис / касса" vertex="1">
+          <mxGeometry height="120" width="420" x="1550" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_CH" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Каналы связи&#xa;(телефония, мессенджеры, сайт)" vertex="1">
+          <mxGeometry height="120" width="460" x="1600" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_MGMT" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=26;" value="Руководство" vertex="1">
+          <mxGeometry height="120" width="260" x="1960" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_E_SKUD" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=24;" value="Контроль доступа&#xa;(СКУД) (предложено)" vertex="1">
+          <mxGeometry height="100" width="360" x="1040" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_F_C_IN" edge="1" parent="1" source="CTX_E_CLIENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_P0" value="заявки, запросы,&#xa;контактные сведения">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_F_C_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="CTX_E_CLIENT" value="уведомления, подтверждения">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="820" />
+              <mxPoint x="500" y="820" />
+              <mxPoint x="500" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_STAFF_IN" edge="1" parent="1" source="CTX_E_STAFF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_P0" value="данные обслуживания,&#xa;оформление продаж">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CTX_F_STAFF_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_E_STAFF" value="статусы обработки,&#xa;сводки по работе">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="520" />
+              <mxPoint x="700" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_TRAINER_IN" edge="1" parent="1" source="CTX_E_TRAINER" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_P0" value="отметки посещений,&#xa;результаты занятий">
+          <mxGeometry relative="1" x="-0.5733" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1150" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_TRAINER_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_E_TRAINER" value="расписание, списки записей">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="980" />
+              <mxPoint x="700" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_PAY_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_E_PAY" value="данные на оплату,&#xa;запрос на возврат">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_PAY_IN" edge="1" parent="1" source="CTX_E_PAY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="CTX_P0" value="подтверждение оплаты,&#xa;чек, статус возврата">
+          <mxGeometry relative="1" x="0.5325" y="35" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1365" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_CH_IN" edge="1" parent="1" source="CTX_E_CH" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_P0" value="входящие звонки,&#xa;сообщения, заявки">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1370" y="1120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_CH_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_E_CH" value="исходящие уведомления&#xa;и подтверждения">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1520" y="900" />
+              <mxPoint x="1820" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_MGMT_IN" edge="1" parent="1" source="CTX_E_MGMT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="CTX_P0" value="запрос показателей,&#xa;период отчетности">
+          <mxGeometry relative="1" x="-0.1233" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2090" y="820" />
+              <mxPoint x="1680" y="820" />
+              <mxPoint x="1680" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_MGMT_OUT" edge="1" parent="1" source="CTX_P0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=22;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_E_MGMT" value="отчеты, сводки">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1780" y="680" />
+              <mxPoint x="1780" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CTX_F_SKUD_IN" edge="1" parent="1" source="CTX_E_SKUD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=20;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="CTX_P0" value="события входа&lt;br&gt;и посещения&amp;nbsp;&lt;div&gt;(предложено)&lt;/div&gt;">
+          <mxGeometry relative="1" x="0.5636" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1160" y="1170" />
+              <mxPoint x="1250" y="1170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="DFD_L1_ASIS" name="DFD Level 1 AS-IS">
+    <mxGraphModel dx="2412" dy="2994" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0l" />
+        <mxCell id="1l" parent="0l" />
+        <mxCell id="L1_E_CH" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Каналы связи&#xa;(телефония, мессенджеры, сайт)" vertex="1">
+          <mxGeometry height="120" width="370" x="260" y="-40" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_CLIENT" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Клиент" vertex="1">
+          <mxGeometry height="120" width="280" x="245" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_STAFF" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Администратор / менеджер" vertex="1">
+          <mxGeometry height="120" width="280" x="250" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_PAY" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Платежный сервис / касса" vertex="1">
+          <mxGeometry height="120" width="300" x="1320" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_TRAINER" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Тренер" vertex="1">
+          <mxGeometry height="120" width="260" x="2160" y="-140" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_SKUD" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="Контроль доступа (СКУД)" vertex="1">
+          <mxGeometry height="100" width="260" x="1830" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_E_MGMT" parent="1l" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;" value="Руководство" vertex="1">
+          <mxGeometry height="120" width="280" x="2160" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P1" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="1.0&#xa;Получить обращения&#xa;и заявки" vertex="1">
+          <mxGeometry height="120" width="380" x="650" y="-150" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P2" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="2.0&#xa;Зарегистрировать клиента&#xa;и взаимодействия" vertex="1">
+          <mxGeometry height="120" width="420" x="420" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P3" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="3.0&#xa;Оформить продажу&#xa;и учесть оплату/возврат" vertex="1">
+          <mxGeometry height="120" width="420" x="840" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P4" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="4.0&#xa;Планировать расписание&#xa;и вести запись" vertex="1">
+          <mxGeometry height="120" width="420" x="1180" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P5" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="5.0&#xa;Учесть посещения, списания&#xa;и изменения абонемента" vertex="1">
+          <mxGeometry height="120" width="360" x="910" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_P6" parent="1l" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;fontSize=22;fontStyle=1;" value="6.0&#xa;Сформировать отчеты&#xa;и сводные показатели" vertex="1">
+          <mxGeometry height="120" width="420" x="1580" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D1" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D1&lt;br&gt;Реестр клиентов и обращений&lt;br&gt;(Excel/журнал)" vertex="1">
+          <mxGeometry height="90" width="310" x="230" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D2" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D2&lt;br&gt;Архив договоров и оплат&lt;br&gt;(папка/касса)" vertex="1">
+          <mxGeometry height="90" width="460" x="1290" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D3" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D3&lt;br&gt;Расписание и записи&lt;br&gt;(календарь/таблица)" vertex="1">
+          <mxGeometry height="90" width="460" x="1660" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D4" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D4&lt;br&gt;Журнал посещений и списаний&lt;br&gt;(таблица/журнал)" vertex="1">
+          <mxGeometry height="90" width="360" x="1820" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D5" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D5&lt;br&gt;Реестр абонементов и изменений&lt;br&gt;(таблица" vertex="1">
+          <mxGeometry height="90" width="340" x="970" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_D6" parent="1l" style="shape=partialRectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#000000;fontSize=20;" value="D6&lt;br&gt;Отчетные сводки&lt;br&gt;(Excel)" vertex="1">
+          <mxGeometry height="90" width="460" x="900" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="L1_F_CH_P1" edge="1" parent="1l" source="L1_E_CH" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P1" value="звонки, сообщения, заявки">
+          <mxGeometry relative="1" x="-0.5385" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="440" y="-90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_CLIENT_P1" edge="1" parent="1l" source="L1_E_CLIENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.179;entryY=0.983;entryDx=0;entryDy=0;entryPerimeter=0;" target="L1_P1" value="обращение / заявка&#xa;контактные сведения">
+          <mxGeometry relative="1" x="-0.4014" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="340" y="120" />
+              <mxPoint x="720" y="120" />
+              <mxPoint x="720" y="-20" />
+              <mxPoint x="718" y="-20" />
+            </Array>
+            <mxPoint x="720" y="-20" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_STAFF_P2" edge="1" parent="1l" source="L1_E_STAFF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" value="результаты консультации&#xa;данные регистрации">
+          <mxGeometry relative="1" x="-0.4898" y="60" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="530" y="700" />
+              <mxPoint x="600" y="700" />
+            </Array>
+            <mxPoint x="600" y="992" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_STAFF_P3" edge="1" parent="1l" source="L1_E_STAFF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P3" value="оформление продажи&#xa;операции по оплате">
+          <mxGeometry relative="1" x="-0.619" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="560" />
+              <mxPoint x="820" y="560" />
+              <mxPoint x="820" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_CLIENT_P4" edge="1" parent="1l" source="L1_E_CLIENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="L1_P4" value="запрос записи&#xa;перенос / отмена">
+          <mxGeometry relative="1" x="0.1282" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="430" y="150" />
+              <mxPoint x="930" y="150" />
+              <mxPoint x="930" y="10" />
+              <mxPoint x="1180" y="10" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P4_CLIENT" edge="1" parent="1l" source="L1_P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="подтверждение записи&#xa;уведомление об изменении">
+          <mxGeometry relative="1" x="0.5032" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1180" y="30" />
+              <mxPoint x="970" y="30" />
+              <mxPoint x="970" y="250" />
+              <mxPoint x="480" y="250" />
+              <mxPoint x="480" y="390" />
+            </Array>
+            <mxPoint x="1180" y="30" as="sourcePoint" />
+            <mxPoint x="481" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P3_PAY" edge="1" parent="1l" source="L1_P3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_E_PAY" value="данные на оплату / возврат">
+          <mxGeometry relative="1" y="10" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_PAY_P3" edge="1" parent="1l" source="L1_E_PAY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P3" value="подтверждение оплаты&#xa;чек / статус возврата">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1050" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P4_TRAINER" edge="1" parent="1l" source="L1_P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_E_TRAINER" value="расписание&#xa;списки записей">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="-40" />
+              <mxPoint x="1830" y="-80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_TRAINER_P5" edge="1" parent="1l" source="L1_E_TRAINER" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P5" value="отметка посещения&#xa;результат занятия">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="-120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_SKUD_P5" edge="1" parent="1l" source="L1_E_SKUD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="L1_P5" value="события входа&#xa;и посещения (предложено)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1910" y="320" />
+              <mxPoint x="1350" y="320" />
+              <mxPoint x="1350" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_MGMT_P6" edge="1" parent="1l" source="L1_E_MGMT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="L1_P6" value="запрос отчетов&#xa;период">
+          <mxGeometry relative="1" x="-0.68" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2210" y="150" />
+              <mxPoint x="2210" y="320" />
+              <mxPoint x="2110" y="320" />
+              <mxPoint x="2110" y="650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P6_MGMT" edge="1" parent="1l" source="L1_P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.75;entryY=1;entryDx=0;entryDy=0;exitX=0.979;exitY=0.025;exitDx=0;exitDy=0;exitPerimeter=0;" target="L1_E_MGMT" value="управленческие отчеты&#xa;сводные показатели">
+          <mxGeometry relative="1" x="0.6072" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="2211" y="430" />
+              <mxPoint x="2370" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P1_P2" edge="1" parent="1l" source="L1_P1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="L1_P2" value="сведения об обращении">
+          <mxGeometry relative="1" x="-0.9241" y="80" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="770" y="-30" />
+              <mxPoint x="770" y="800" />
+              <mxPoint x="630" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P2_P3" edge="1" parent="1l" source="L1_P2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P3" value="данные клиента&#xa;запрос на оформление">
+          <mxGeometry relative="1" x="0.0435" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="790" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P3_P4" edge="1" parent="1l" source="L1_P3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="L1_P4" value="активированный абонемент&#xa;условия обслуживания">
+          <mxGeometry relative="1" x="0.7683" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="840" y="280" />
+              <mxPoint x="1120" y="280" />
+              <mxPoint x="1120" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P4_P5" edge="1" parent="1l" source="L1_P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P5" value="списки записей&#xa;план занятия">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="200" />
+              <mxPoint x="1190" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P5_P6" edge="1" parent="1l" source="L1_P5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=18;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P6" value="показатели посещаемости&#xa;итоги списаний">
+          <mxGeometry relative="1" x="-0.3933" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1800" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P2_D1_W" edge="1" parent="1l" source="L1_P2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="карточки клиентов&#xa;история обращений">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="330" y="1050" />
+              <mxPoint x="330" y="885" />
+              <mxPoint x="327" y="885" />
+              <mxPoint x="327" y="880" />
+            </Array>
+            <mxPoint x="350" y="1120" as="sourcePoint" />
+            <mxPoint x="330" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_D1_P2_R" edge="1" parent="1l" source="L1_D1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.345;entryY=-0.014;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.626;exitY=1.007;exitDx=0;exitDy=0;exitPerimeter=0;" target="L1_P2" value="данные клиента&#xa;предыдущие обращения">
+          <mxGeometry relative="1" x="0.1264" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="387" y="950" />
+              <mxPoint x="565" y="950" />
+            </Array>
+            <mxPoint x="386" y="908" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P3_D2_W" edge="1" parent="1l" source="L1_P3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_D2" value="договоры, чеки, операции">
+          <mxGeometry relative="1" x="-0.3913" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="1640" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_D2_P6_R" edge="1" parent="1l" source="L1_D2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" value="данные продаж и оплат">
+          <mxGeometry relative="1" x="-0.7333" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1690" y="960" />
+            </Array>
+            <mxPoint x="1690" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P4_D3_W" edge="1" parent="1l" source="L1_P4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_D3" value="изменения расписания&#xa;новые записи">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1930" y="-20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_D3_P4_R" edge="1" parent="1l" source="L1_D3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_P4" value="актуальное расписание&#xa;списки записей">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1550" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P5_D4_W" edge="1" parent="1l" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="L1_D4" value="факты посещений&#xa;списания занятий">
+          <mxGeometry relative="1" x="0.1613" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1270" y="390" as="sourcePoint" />
+            <mxPoint x="2420" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_D4_P6_R" edge="1" parent="1l" source="L1_D4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="L1_P6" value="статистика посещений">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1970" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P3_D5_W" edge="1" parent="1l" source="L1_P3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="L1_D5" value="оформленные абонементы&#xa;условия заморозки">
+          <mxGeometry relative="1" x="-0.2887" y="-60" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="900" y="700" />
+              <mxPoint x="900" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P5_D5_RW" edge="1" parent="1l" source="L1_P5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0.543;exitY=1.008;exitDx=0;exitDy=0;exitPerimeter=0;" target="L1_D5" value="остаток занятий&#xa;изменения абонемента">
+          <mxGeometry relative="1" x="0.1157" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1140" y="461" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="L1_F_P6_D6_W" edge="1" parent="1l" source="L1_P6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="L1_D6" value="отчетные таблицы&#xa;и сводки">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1580" y="1010" />
+              <mxPoint x="1360" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
