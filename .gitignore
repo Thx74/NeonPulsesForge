@@ -1,8 +1,63 @@
+# Python
 __pycache__/
 *.py[cod]
-*.sqlite3
-staticfiles/
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
 .venv/
-.idea/
-node_modules/
+venv/
+env/
+ENV/
+
+# Django
+*.sqlite3
+*.sqlite3-journal
+staticfiles/
+local_settings.py
 media/auto_screenshots/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / npm
+node_modules/
+.npm-cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Project-specific
+docs/
+
+# Logs / coverage / tooling
+*.log
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

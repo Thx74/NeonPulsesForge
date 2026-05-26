@@ -3,20 +3,18 @@ import json
 import re
 from datetime import datetime
 from decimal import Decimal
-from pathlib import Path
 
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.views import redirect_to_login
 from django.db.utils import OperationalError, ProgrammingError
-from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
+from django.http import HttpResponse, HttpResponseForbidden
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic import TemplateView
 from django.db.models import Count, Prefetch, Q, Sum
 from django.utils import timezone
-from django.views.decorators.http import require_POST
 from django.views.decorators.http import require_http_methods
 
 from crm.models import (
@@ -1322,19 +1320,6 @@ class PulseForgePageView(TemplateView):
         return context
 
 
-def _normalize_url_path_to_prefix(url_path: str) -> str:
-    raw = (url_path or "").strip()
-    raw = raw.split("?", 1)[0].split("#", 1)[0]
-    raw = raw.strip("/")
-    if not raw:
-        return "home"
-
-    raw = raw.replace("/", "__")
-    raw = re.sub(r"[^0-9A-Za-zА-Яа-я_-]+", "_", raw)
-    raw = re.sub(r"_{3,}", "__", raw).strip("_")
-    return raw or "home"
-
-
 @require_http_methods(["POST"])
 def save_client_view(request):
     guard = _role_guard(request, "staff")
@@ -1694,29 +1679,6 @@ def export_manager_reports_view(request):
         ["period", "payments_amount", "memberships_count", "attendances_count", "bookings_count"],
         rows,
     )
-
-
-@require_POST
-def save_page_screenshot(request):
-    if "image" not in request.FILES or "url_path" not in request.POST:
-        return JsonResponse({"ok": False, "error": "Missing required fields: image, url_path"}, status=400)
-
-    image = request.FILES["image"]
-    url_path = request.POST.get("url_path", "")
-    prefix = _normalize_url_path_to_prefix(url_path)
-
-    timestamp = timezone.localtime(timezone.now()).strftime("%Y%m%d_%H%M%S")
-    filename = f"{prefix}_{timestamp}.png"
-
-    target_dir = Path(settings.MEDIA_ROOT) / "auto_screenshots"
-    target_dir.mkdir(parents=True, exist_ok=True)
-    target_path = target_dir / filename
-
-    with target_path.open("wb") as out:
-        for chunk in image.chunks():
-            out.write(chunk)
-
-    return JsonResponse({"ok": True, "filename": filename, "url_path": url_path})
 
 
 @require_http_methods(["GET", "POST"])

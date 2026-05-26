@@ -44,5 +44,4 @@ urlpatterns = [
     path('admin/audit', PulseForgePageView.as_view(page_key='admin_audit'), name='admin_audit'),
     path('auth/login', views.login_view, name='login'),
     path('auth/logout', views.logout_view, name='logout'),
-    path('system/save-page-screenshot/', views.save_page_screenshot, name='save_page_screenshot'),
 ]
