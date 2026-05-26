@@ -976,5 +976,5 @@ python manage.py test
   - `ClientConsent(client, channel)` уникален,
   - `Booking(slot, client)` уникален,
   - валидации периодов: `ScheduleSlot.ends_at > starts_at`, `Membership.ends_on >= starts_on`, `Freeze.ends_on >= starts_on`.
-- В проекте **нет** отдельных сущностей `Employee`/`Trainer`/`ClubUser` поверх `crm.User` (профили тренера/пользователя — это тот же `User` + роль через `UserRole`).
+- В проекте **нет** отдельных сущностей `Employee`/`Trainer`/`ClubUser` поверх `crm.User` (профили тренера/пользователя — это тот же `User` + роль через `UserR  b).
 - Механика вместимости слотов и автоматического управления `waitlist` в текущей версии **не реализована** (существуют поля/статусы, но отсутствует enforce‑логика).
